@@ -1,0 +1,18 @@
+{
+	"name": "elb-astro-wp-site",
+	"version": "1.0.0",
+	"description": "Environnement WordPress (wp-env) pour le thème ELB Astroanalyses",
+	"private": true,
+	"scripts": {
+		"wp-env": "wp-env",
+		"start": "wp-env start",
+		"stop": "wp-env stop",
+		"clean": "wp-env destroy",
+		"seed:posts": "wp-env run cli -- wp post generate --count=15 --post_type=post",
+		"seed:pages": "wp-env run cli -- wp post generate --count=5 --post_type=page",
+		"seed": "npm run seed:posts && npm run seed:pages"
+	},
+	"devDependencies": {
+		"@wordpress/env": "^11.1.0"
+	}
+}

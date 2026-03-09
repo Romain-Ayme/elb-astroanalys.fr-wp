@@ -1,0 +1,9 @@
+{
+	"core": null,
+	"plugins": [
+		"https://downloads.wordpress.org/plugin/contact-form-7.latest-stable.zip"
+	],
+	"mappings": {
+		"wp-content/themes/elb-astro": "./wp-theme"
+	}
+}
