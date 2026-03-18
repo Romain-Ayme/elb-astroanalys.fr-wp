@@ -43,7 +43,6 @@
 		<div class="form-field">
 			<label for="elb-heure">Heure de naissance *</label>
 			<input type="time" id="elb-heure" name="heure_naissance" required placeholder="jj/mm/aaaa">
-			<p class="form-note">Confirmation de l'heure de naissance : état civil / carnet de santé / entourage</p>
 		</div>
 	</div>
 	<div class="form-field">

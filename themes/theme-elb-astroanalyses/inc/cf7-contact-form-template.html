@@ -1,43 +1,44 @@
 <!--
-  Contact Form 7 — à coller dans le formulaire (titre: "Formulaire de contact", ID 1).
-  Les styles du thème ciblent .wpcf7-form (couleurs #3c1d60, #9d984b, Baskervville).
+  Modèle CF7 du thème : un formulaire « Formulaire de contact ELB » est créé automatiquement
+  quand Contact Form 7 est actif (au changement de thème ou à la 1re visite admin).
+  Styles : .wpcf7-form (#3c1d60, #9d984b, Baskervville). Champ heure : extension CF7 Time Field.
 -->
 <div class="form-row-half">
 	<p>
-		<label>Prénom&nbsp;[text* first-name]</label>
+		<label>Prénom<br />[text* first-name]</label>
 	</p>
 	<p>
-		<label>Nom&nbsp;[text* last-name]</label>
+		<label>Nom<br />[text* last-name]</label>
 	</p>
 </div>
 
 <p>
-	<label>Email&nbsp;[email* your-email]</label>
+	<label>Email<br />[email* your-email]</label>
 </p>
 
 <div class="form-row-half">
 	<p>
-		<label>Ville de naissance&nbsp;[text* birth-city]</label>
+		<label>Ville de naissance<br />[text* birth-city]</label>
 	</p>
 	<p>
-		<label>Pays de naissance&nbsp;[text* birth-country]</label>
+		<label>Pays de naissance<br />[text* birth-country]</label>
 	</p>
 </div>
 
 <div class="form-row-half">
 	<p>
-		<label>Date de naissance&nbsp;[date* birth-date]</label>
+		<label>Date de naissance<br />[date* birth-date]</label>
 	</p>
 	<p>
-		<label>Heure de naissance&nbsp;[time* birth-time]</label>
+		<label>Heure de naissance<br />[time* birth-time]</label>
 	</p>
 </div>
 
 <p>
 	<label
 		>Message<br />
-		[textarea* your-message]</label
-	>
+		[textarea* your-message]
+	</label>
 </p>
 
 <p>[submit "Envoyer"]</p>

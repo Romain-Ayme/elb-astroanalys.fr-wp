@@ -160,9 +160,6 @@
 	.wpcf7-form textarea {
 		@apply min-h-28;
 	}
-	.form-note {
-		@apply mt-2 text-xs text-(--color-text-dark)/80;
-	}
 	.submit-btn,
 	.wpcf7-form input[type="submit"] {
 		@apply inline-flex items-center justify-center rounded-none bg-(--color-violet) px-6 py-3 text-base text-(--color-text-light) no-underline transition;

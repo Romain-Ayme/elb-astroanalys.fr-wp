@@ -15,6 +15,13 @@ define( 'ELB_ASTRO_URI', get_template_directory_uri() );
 
 require_once ELB_ASTRO_DIR . '/inc/customizer.php';
 require_once ELB_ASTRO_DIR . '/inc/section-title.php';
+require_once ELB_ASTRO_DIR . '/inc/cf7-default-form.php';
+
+/**
+ * Contact Form 7 : sans autop, les retours à la ligne du modèle ne deviennent pas des &lt;br&gt;.
+ * (Sinon &lt;br&gt; entre label, champs, note d’aide, etc.)
+ */
+add_filter( 'wpcf7_autop_or_not', '__return_false' );
 
 /**
  * Enqueue scripts and styles.
