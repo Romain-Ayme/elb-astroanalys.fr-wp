@@ -13,7 +13,7 @@
 		--color-text-light: #999449;
 		--color-placeholder: #9d984b;
 		--color-quote: #282828;
-		--color-footer-bg: #999449;
+		--color-footer-bg: #3a2750;
 		--color-white: #fff;
 		--font-main: "Baskervville", "Baskerville", "Times New Roman", serif;
 		--max-width: 1210px;
@@ -111,6 +111,34 @@
 		@apply mt-3 h-(--line-decor-height) w-full bg-(--color-violet)/40;
 	}
 
+	/* Blog : index + archives */
+	.blog-page-header {
+		/* Pas de fond blanc : on reste sur une teinte violette très légère */
+		@apply rounded-sm border border-(--color-violet)/20 bg-[color-mix(in_oklab,var(--color-violet)_10%,transparent)] px-6 py-8 md:px-8 md:py-10;
+		box-shadow: 0 1px 0 color-mix(in srgb, var(--color-violet) 10%, transparent);
+	}
+	.blog-page-header .section-title-lines {
+		@apply max-w-md;
+	}
+	.blog-page-intro--archive p {
+		@apply mb-3 last:mb-0;
+	}
+	.blog-layout {
+		@apply grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,18rem)] lg:items-start lg:gap-12;
+	}
+	.blog-card-grid {
+		@apply grid list-none gap-6 p-0 sm:grid-cols-2 md:gap-8;
+	}
+	.blog-card__summary {
+		@apply line-clamp-4;
+	}
+	.blog-card__summary p {
+		@apply m-0;
+	}
+	.blog-card__summary p + p {
+		@apply mt-2;
+	}
+
 	/* Nav: état scrollspy */
 	#primary-menu a.is-active,
 	#mobile-menu-list a.is-active {
@@ -123,13 +151,13 @@
 		@apply mt-10 flex flex-wrap items-center justify-center gap-2;
 	}
 	.page-numbers {
-		@apply inline-flex min-w-10 items-center justify-center rounded-full border border-(--color-violet)/20 bg-white/40 px-3 py-2 text-sm text-(--color-text-dark) no-underline backdrop-blur;
+		@apply inline-flex min-w-10 items-center justify-center rounded-none border border-(--color-violet)/40 bg-(--color-violet) px-3 py-2 text-sm text-(--color-text-light) no-underline;
 	}
 	.page-numbers:hover {
-		@apply border-(--color-violet)/40 bg-white/60;
+		@apply border-(--color-violet) bg-[color-mix(in_oklab,var(--color-violet)_85%,black)];
 	}
 	.page-numbers.current {
-		@apply border-(--color-violet) bg-(--color-violet) text-(--color-text-light);
+		@apply border-(--color-violet-form) bg-(--color-violet-form) text-(--color-text-light);
 	}
 
 	/* Formulaires (fallback + CF7) */
@@ -150,7 +178,7 @@
 	.wpcf7-form input,
 	.wpcf7-form select,
 	.wpcf7-form textarea {
-		@apply w-full rounded-none border border-white/30 bg-white/20 px-4 py-3 text-(--color-violet-form) placeholder:text-(--color-placeholder) shadow-sm backdrop-blur;
+		@apply w-full rounded-none border border-(--color-violet)/25 bg-(--color-white) px-4 py-3 text-(--color-violet-form) placeholder:text-(--color-placeholder);
 	}
 	.elb-contact-form select,
 	.wpcf7-form select {
@@ -169,6 +197,103 @@
 		@apply bg-[color-mix(in_oklab,var(--color-violet)_85%,black)];
 	}
 	.wpcf7-response-output {
-		@apply rounded-xl border border-(--color-violet)/20 bg-white/30 px-4 py-3 text-sm;
+		@apply rounded-none border border-(--color-violet)/25 bg-(--color-white) px-4 py-3 text-sm;
+	}
+
+	/* Page article : grille + sidebar */
+	.single-post-layout {
+		@apply grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(14rem,17.5rem)] lg:items-start lg:gap-12;
+	}
+	.single-post-layout .single-article-content {
+		@apply mx-0 max-w-3xl px-0;
+	}
+	.single-sidebar {
+		@apply flex flex-col gap-10 border-t border-[#9d984b]/25 bg-(--color-violet) px-5 py-8 text-(--color-placeholder) lg:border-t-0 lg:border-l lg:border-[#9d984b]/25 lg:pl-8 lg:pt-8;
+	}
+	.single-sidebar-block + .single-sidebar-block {
+		@apply border-t border-[#9d984b]/20 pt-8 lg:pt-8;
+	}
+	.single-sidebar-title {
+		@apply mb-4 text-xs font-normal uppercase tracking-wide text-(--color-placeholder);
+		font-family: var(--font-main);
+	}
+	.single-sidebar-list {
+		@apply flex flex-col gap-4;
+	}
+	.single-sidebar-list li {
+		@apply flex flex-col gap-1;
+	}
+	.single-sidebar-link {
+		@apply text-base leading-snug text-(--color-placeholder) no-underline hover:underline hover:text-white;
+	}
+	.single-sidebar-meta {
+		@apply text-xs text-(--color-placeholder)/70;
+	}
+	.single-sidebar-cats {
+		@apply flex flex-col gap-2 text-sm;
+	}
+	.single-sidebar-cats li {
+		@apply list-none border-b border-[#9d984b]/20 pb-2 last:border-0 last:pb-0;
+	}
+	.single-sidebar-cats a {
+		@apply text-(--color-placeholder) no-underline hover:underline hover:text-white;
+	}
+
+	/* Navigation entre articles (même esprit que cartes blog / sidebar violet) */
+	.post-nav-wrap {
+		@apply mt-12 md:mt-16;
+	}
+	.post-nav-wrap__eyebrow {
+		@apply mb-6 text-center text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-(--color-text-dark)/60 md:mb-8;
+	}
+	.post-nav-section {
+		@apply border-t border-(--color-violet)/25 pt-8 md:pt-10;
+	}
+	.post-nav .screen-reader-text {
+		@apply sr-only;
+	}
+	.post-nav .nav-links {
+		@apply mx-auto grid max-w-4xl gap-4 sm:grid-cols-2 sm:gap-5;
+	}
+	.post-nav .nav-previous:not(:has(a)),
+	.post-nav .nav-next:not(:has(a)) {
+		@apply hidden;
+	}
+	.post-nav .nav-links:has(.nav-previous:not(:has(a))) .nav-next {
+		@apply sm:col-span-2 sm:justify-self-end sm:max-w-md;
+	}
+	.post-nav .nav-links:has(.nav-next:not(:has(a))) .nav-previous {
+		@apply sm:col-span-2 sm:max-w-md;
+	}
+	/* Fond olive + texte violet : évite text-light (#999449) = bg olive si le violet ne s’applique pas */
+	.post-nav .nav-previous a,
+	.post-nav .nav-next a {
+		@apply flex min-h-22 items-stretch border-2 border-(--color-violet)/35 bg-(--color-bg) px-4 py-4 text-(--color-text-dark) no-underline transition-[border-color,background-color,transform] duration-200 ease-out;
+		@apply hover:-translate-y-0.5 hover:border-(--color-violet) hover:bg-[color-mix(in_oklab,var(--color-white)_18%,var(--color-bg))];
+	}
+	.post-nav-card__layout {
+		@apply flex min-w-0 flex-1 items-start gap-3.5;
+	}
+	.post-nav-card__layout--next {
+		@apply flex-row-reverse text-right;
+	}
+	.post-nav-card__icon {
+		@apply flex size-11 shrink-0 items-center justify-center border border-(--color-violet)/25 bg-(--color-violet) text-(--color-text-light) transition-colors duration-200;
+	}
+	.post-nav .nav-previous a:hover .post-nav-card__icon,
+	.post-nav .nav-next a:hover .post-nav-card__icon {
+		@apply border-(--color-violet-form) bg-(--color-violet-form) text-(--color-text-light);
+	}
+	.post-nav-card__copy {
+		@apply min-w-0 flex-1 pt-0.5;
+	}
+	.post-nav-card__layout--next .post-nav-card__copy {
+		@apply text-right;
+	}
+	.post-nav-card__label {
+		@apply mb-1 block text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-(--color-violet-form);
+	}
+	.post-nav-card__title {
+		@apply line-clamp-2 text-base font-semibold leading-snug tracking-tight text-(--color-text-dark);
 	}
 }

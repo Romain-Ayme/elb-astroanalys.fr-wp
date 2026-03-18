@@ -16,14 +16,20 @@ get_header();
 	endwhile;
 	?>
 	<?php
+	$icon_prev = '<svg class="size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+	$icon_next = '<svg class="size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';
+	?>
+	<div class="post-nav-wrap mx-auto max-w-(--max-width) px-6 md:px-8">
+	<?php
 	the_post_navigation(
 		array(
-			'prev_text' => '<span class="block text-xs uppercase tracking-wide text-(--color-text-dark)/70">' . esc_html__( 'Article précédent', 'elb-astro' ) . '</span><span class="mt-1 block text-base text-(--color-text-dark)">%title</span>',
-			'next_text' => '<span class="block text-xs uppercase tracking-wide text-(--color-text-dark)/70">' . esc_html__( 'Article suivant', 'elb-astro' ) . '</span><span class="mt-1 block text-base text-(--color-text-dark)">%title</span>',
-			'class'     => 'mx-auto mt-12 max-w-(--max-width) px-6 md:px-8',
+			'prev_text' => '<span class="post-nav-card__layout post-nav-card__layout--prev"><span class="post-nav-card__icon" aria-hidden="true">' . $icon_prev . '</span><span class="post-nav-card__copy"><span class="post-nav-card__label">' . esc_html__( 'Article précédent', 'elb-astro' ) . '</span><span class="post-nav-card__title">%title</span></span></span>',
+			'next_text' => '<span class="post-nav-card__layout post-nav-card__layout--next"><span class="post-nav-card__icon" aria-hidden="true">' . $icon_next . '</span><span class="post-nav-card__copy"><span class="post-nav-card__label">' . esc_html__( 'Article suivant', 'elb-astro' ) . '</span><span class="post-nav-card__title">%title</span></span></span>',
+			'class'     => 'post-nav post-nav-section mt-0 max-w-none px-0',
 		)
 	);
 	?>
+	</div>
 </main>
 
 <?php

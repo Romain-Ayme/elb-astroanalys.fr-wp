@@ -11,14 +11,14 @@ $author_name = $theme->get( 'Author' );
 $author_url  = $theme->get( 'AuthorURI' );
 ?>
 <footer id="colophon" class="mt-16 bg-(--color-footer-bg)" role="contentinfo">
-	<div class="mx-auto max-w-(--max-width) px-6 py-10 text-center text-sm text-(--color-text-dark) md:px-8 md:py-14">
+	<div class="mx-auto max-w-(--max-width) px-6 py-10 text-center text-sm text-[#9d984b] md:px-8 md:py-14">
 		<div class="flex items-center justify-center">
 			<?php if ( has_custom_logo() ) : ?>
 				<div class="max-w-36 md:max-w-40">
 					<?php the_custom_logo(); ?>
 				</div>
 			<?php else : ?>
-				<p class="text-xl font-normal tracking-wide uppercase text-(--color-text-dark)" style="font-family: var(--font-main);">
+				<p class="text-xl font-normal tracking-wide uppercase text-[#9d984b]" style="font-family: var(--font-main);">
 					<?php echo esc_html( get_bloginfo( 'name' ) ); ?>
 				</p>
 			<?php endif; ?>
@@ -44,7 +44,7 @@ $author_url  = $theme->get( 'AuthorURI' );
 			<?php endif; ?>
 		</p>
 
-		<p class="mt-3 text-xs text-(--color-text-dark)/80">
+		<p class="mt-3 text-xs text-[#9d984b]">
 			<?php esc_html_e( 'Fait par', 'elb-astro' ); ?>
 			<?php if ( $author_name && $author_url ) : ?>
 				<a href="<?php echo esc_url( $author_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $author_name ); ?></a>
