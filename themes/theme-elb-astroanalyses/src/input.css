@@ -111,6 +111,13 @@
 		@apply mt-3 h-(--line-decor-height) w-full bg-(--color-violet)/40;
 	}
 
+	.section-title-sides {
+		@apply my-8 flex w-full items-center justify-center gap-4;
+	}
+	.section-title-sides-line {
+		@apply flex-1 h-(--line-decor-height) w-full bg-(--color-violet)/40;
+	}
+
 	/* Blog : index + archives */
 	.blog-page-header {
 		/* Pas de fond blanc : on reste sur une teinte violette très légère */

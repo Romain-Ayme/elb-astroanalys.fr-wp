@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 2,
+	"name": "elb/section-title",
+	"title": "Titre stylé",
+	"category": "design",
+	"icon": "heading",
+	"description": "Titre de section au style du thème (avec lignes décoratives).",
+	"attributes": {
+		"anchor": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"variant": {
+			"type": "string",
+			"default": "dark"
+		},
+		"tagName": {
+			"type": "string",
+			"default": "h2"
+		},
+		"lines": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"render": "file:./render.php",
+	"editorScript": "file:../../assets/js/blocks/section-title.js",
+	"supports": {
+		"html": false,
+		"align": ["wide", "full"],
+		"anchor": true
+	}
+}
