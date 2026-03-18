@@ -14,6 +14,7 @@ define( 'ELB_ASTRO_DIR', get_template_directory() );
 define( 'ELB_ASTRO_URI', get_template_directory_uri() );
 
 require_once ELB_ASTRO_DIR . '/inc/customizer.php';
+require_once ELB_ASTRO_DIR . '/inc/section-title.php';
 
 /**
  * Enqueue scripts and styles.
@@ -48,10 +49,31 @@ function elb_astro_register_menus() {
 	register_nav_menus(
 		array(
 			'primary' => __( 'Menu principal', 'elb-astro' ),
+			'footer'  => __( 'Menu du pied de page', 'elb-astro' ),
 		)
 	);
 }
 add_action( 'after_setup_theme', 'elb_astro_register_menus' );
+
+/**
+ * One-page menu: make hash-only links point to front page when not on front page.
+ * So "Accueil" and "#accueil" work from any page (e.g. Blog, Mentions légales).
+ */
+function elb_astro_onepage_menu_url( $items, $args ) {
+	if ( is_front_page() ) {
+		return $items;
+	}
+	$home = home_url( '/' );
+	foreach ( $items as $item ) {
+		$url = isset( $item->url ) ? $item->url : '';
+		// Lien uniquement ancre (#section) ou chemin relatif /#section → cibler la page d'accueil
+		if ( $url === '' || $url[0] === '#' || ( strlen( $url ) > 1 && $url[0] === '/' && $url[1] === '#' ) ) {
+			$item->url = $home . ltrim( $url, '/' );
+		}
+	}
+	return $items;
+}
+add_filter( 'wp_nav_menu_objects', 'elb_astro_onepage_menu_url', 10, 2 );
 
 /**
  * Theme setup.

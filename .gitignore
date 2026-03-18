@@ -1,6 +1,52 @@
+# Dependencies
 node_modules/
-wp-theme/dist/
 
-# WordPress wp-env
+# pnpm
+.pnpm-store/
+.pnpm-debug.log*
+
+# WordPress (wp-env & contenu généré)
 .wp-env.override.json
-.wp-env/
+wp-content/uploads/
+wp-content/advanced-cache.php
+wp-content/backup-db/
+wp-content/backups/
+wp-content/blogs.dir/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/uploads/
+*.log
+
+# Environnement & secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+
+# IDE / éditeurs
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# PHP (si Composer utilisé plus tard)
+vendor/
+
+# Build / artefacts
+dist/
+build/
+*.map
+.cache/
+
+# Fichiers temporaires
+*.tmp
+*.temp
+*.swp
+*~
+.tmp/

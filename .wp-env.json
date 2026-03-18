@@ -1,9 +1,12 @@
 {
 	"core": null,
+	"themes": ["./themes/theme-elb-astroanalyses"],
 	"plugins": [
 		"https://downloads.wordpress.org/plugin/contact-form-7.latest-stable.zip"
 	],
-	"mappings": {
-		"wp-content/themes/elb-astro": "./wp-theme"
+	"testsEnvironment": false,
+	"config": {
+		"WP_DEBUG": true,
+		"WP_TITLE": "ELB Astroanalyses"
 	}
 }

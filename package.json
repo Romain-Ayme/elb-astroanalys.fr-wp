@@ -1,18 +1,24 @@
 {
-	"name": "elb-astro-wp-site",
+	"name": "theme-elb-astroanalyses",
 	"version": "1.0.0",
-	"description": "Environnement WordPress (wp-env) pour le thème ELB Astroanalyses",
+	"description": "Thème ELB Astroanalyses",
 	"private": true,
 	"scripts": {
 		"wp-env": "wp-env",
 		"start": "wp-env start",
 		"stop": "wp-env stop",
+		
 		"clean": "wp-env destroy",
 		"seed:posts": "wp-env run cli -- wp post generate --count=15 --post_type=post",
 		"seed:pages": "wp-env run cli -- wp post generate --count=5 --post_type=page",
-		"seed": "npm run seed:posts && npm run seed:pages"
+		"seed": "pnpm run seed:posts && pnpm run seed:pages",
+		
+		"build": "npx @tailwindcss/cli -i themes/theme-elb-astroanalyses/src/input.css -o themes/theme-elb-astroanalyses/assets/css/main.css --minify",
+		"dev": "npx @tailwindcss/cli -i themes/theme-elb-astroanalyses/src/input.css -o themes/theme-elb-astroanalyses/assets/css/main.css --watch"
 	},
 	"devDependencies": {
-		"@wordpress/env": "^11.1.0"
+		"@tailwindcss/cli": "^4.2.1",
+		"@wordpress/env": "^11.1.0",
+		"tailwindcss": "^4.2.1"
 	}
 }
