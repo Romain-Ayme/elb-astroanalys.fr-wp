@@ -1,0 +1,129 @@
+<?php
+/**
+ * Section : fond pleine largeur + titre stylé + contenu (InnerBlocks).
+ *
+ * @package ELB_Astroanalyses
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$attributes = isset( $attributes ) && is_array( $attributes ) ? $attributes : array();
+$block      = isset( $block ) && $block instanceof WP_Block ? $block : null;
+$content    = isset( $content ) ? (string) $content : '';
+
+$title   = isset( $attributes['title'] ) ? trim( wp_strip_all_tags( (string) $attributes['title'] ) ) : '';
+$variant = isset( $attributes['variant'] ) ? (string) $attributes['variant'] : 'dark';
+$lines   = isset( $attributes['lines'] ) ? (bool) $attributes['lines'] : true;
+$tagName = isset( $attributes['tagName'] ) ? (string) $attributes['tagName'] : 'h2';
+
+if ( ! in_array( $variant, array( 'light', 'dark' ), true ) ) {
+	$variant = 'dark';
+}
+if ( ! in_array( $tagName, array( 'h2', 'h3', 'h4' ), true ) ) {
+	$tagName = 'h2';
+}
+
+$elb_sanitize_section_color = static function ( $c ) {
+	$c = trim( (string) $c );
+	if ( $c === '' ) {
+		return '';
+	}
+	if ( preg_match( '/^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$/', $c ) ) {
+		return strtolower( $c );
+	}
+	return '';
+};
+
+$title_bg   = $elb_sanitize_section_color( isset( $attributes['titleBgColor'] ) ? $attributes['titleBgColor'] : '' );
+$title_tx   = $elb_sanitize_section_color( isset( $attributes['titleTextColor'] ) ? $attributes['titleTextColor'] : '' );
+$content_tx = $elb_sanitize_section_color( isset( $attributes['contentTextColor'] ) ? $attributes['contentTextColor'] : '' );
+
+$section_classes = 'elb-section elb-section--bleed scroll-mt-24';
+if ( function_exists( 'get_block_wrapper_attributes' ) ) {
+	$wrapper_attrs = get_block_wrapper_attributes(
+		array( 'class' => $section_classes ),
+		$block
+	);
+} else {
+	$wrapper_attrs = 'class="' . esc_attr( $section_classes . ' wp-block-elb-section' ) . '"';
+}
+
+$title_row = '';
+if ( $title !== '' ) {
+	$tag = tag_escape( $tagName );
+
+	$wrap   = array( 'elb-section__title-wrap' );
+	$styles = array();
+
+	if ( $lines ) {
+		$wrap[] = 'section-title-sides';
+	}
+
+	$use_title_band = ( $title_bg !== '' );
+
+	if ( $use_title_band ) {
+		// Fond sur toute la largeur : géré par .elb-section__title-band ; ici seulement la couleur du texte.
+		if ( $title_tx !== '' ) {
+			$styles[] = 'color:' . $title_tx;
+		} else {
+			$wrap[] = 'section-title-' . $variant;
+		}
+	} else {
+		$wrap[] = 'mb-8';
+		if ( $title_tx !== '' ) {
+			$styles[] = 'color:' . $title_tx;
+		} else {
+			$wrap[] = 'section-title-' . $variant;
+		}
+	}
+
+	$h_class = 'section-title text-2xl md:text-4xl font-bold uppercase whitespace-nowrap';
+	if ( $title_tx === '' ) {
+		$h_class .= ' section-title-' . $variant;
+	}
+
+	$style_attr = $styles !== array()
+		? ' style="' . esc_attr( implode( ';', $styles ) ) . '"'
+		: '';
+
+	$line  = '<div class="section-title-sides-line" aria-hidden="true"></div>';
+	$left  = $lines ? $line : '';
+	$right = $lines ? $line : '';
+
+	$title_row = sprintf(
+		'<div class="%s"%s>%s<%s class="%s">%s</%s>%s</div>',
+		esc_attr( implode( ' ', $wrap ) ),
+		$style_attr,
+		$left,
+		$tag,
+		esc_attr( $h_class ),
+		esc_html( $title ),
+		$tag,
+		$right
+	);
+}
+
+$body_class = 'elb-section__body';
+if ( $content_tx !== '' ) {
+	$body_class .= ' elb-section__body--custom-text';
+}
+$body_style = $content_tx !== '' ? ' style="color:' . esc_attr( $content_tx ) . '"' : '';
+
+$out = '';
+
+if ( $title !== '' && $title_bg !== '' ) {
+	$out .= '<div class="elb-section__title-band" style="background-color:' . esc_attr( $title_bg ) . '">';
+	$out .= '<div class="elb-section__title-band-inner mx-auto max-w-(--max-width) px-6 py-6 md:px-8 md:py-8">';
+	$out .= $title_row;
+	$out .= '</div></div>';
+	$out .= '<div class="elb-section__container mx-auto max-w-(--max-width) px-6 pt-6 pb-10 md:px-8 md:pt-8 md:pb-14">';
+	$out .= '<div class="' . esc_attr( $body_class ) . '"' . $body_style . '>' . $content . '</div></div>';
+} else {
+	$out .= '<div class="elb-section__container mx-auto max-w-(--max-width) px-6 py-10 md:px-8 md:py-14">';
+	$out .= $title_row;
+	$out .= '<div class="' . esc_attr( $body_class ) . '"' . $body_style . '>' . $content . '</div></div>';
+}
+
+return '<section ' . $wrapper_attrs . '>' . $out . '</section>';

@@ -97,6 +97,9 @@ function elb_astro_setup() {
 		'flex-width'  => true,
 	) );
 
+	// Alignements « large » et « pleine largeur » (Groupe, etc.).
+	add_theme_support( 'align-wide' );
+
 	// Make Gutenberg previews match the front-end styles.
 	add_theme_support( 'editor-styles' );
 	add_editor_style( 'assets/css/main.css' );
@@ -110,59 +113,126 @@ add_action( 'after_setup_theme', 'elb_astro_setup' );
  * ait les bonnes dépendances (wp-block-editor, etc.) — sinon le bloc casse dans Gutenberg.
  */
 function elb_astro_register_blocks() {
+	$deps = array(
+		'wp-blocks',
+		'wp-element',
+		'wp-block-editor',
+		'wp-components',
+		'wp-i18n',
+	);
+
 	$script_path = ELB_ASTRO_DIR . '/assets/js/blocks/section-title.js';
-	if ( ! file_exists( $script_path ) ) {
-		return;
+	if ( file_exists( $script_path ) ) {
+		wp_register_script(
+			'elb-astro-section-title-editor',
+			ELB_ASTRO_URI . '/assets/js/blocks/section-title.js',
+			$deps,
+			ELB_ASTRO_VERSION . '.' . (string) filemtime( $script_path ),
+			true
+		);
+
+		register_block_type(
+			'elb/section-title',
+			array(
+				'editor_script'   => 'elb-astro-section-title-editor',
+				'render_callback' => 'elb_astro_render_section_title_block',
+				'supports'        => array(
+					'align'  => array( 'wide', 'full' ),
+					'anchor' => true,
+					'html'   => false,
+				),
+				'attributes'      => array(
+					'anchor'  => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+					'title'   => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+					'variant' => array(
+						'type'    => 'string',
+						'default' => 'dark',
+					),
+					'tagName' => array(
+						'type'    => 'string',
+						'default' => 'h2',
+					),
+					'lines'   => array(
+						'type'    => 'boolean',
+						'default' => true,
+					),
+				),
+			)
+		);
 	}
 
-	wp_register_script(
-		'elb-astro-section-title-editor',
-		ELB_ASTRO_URI . '/assets/js/blocks/section-title.js',
-		array(
-			'wp-blocks',
-			'wp-element',
-			'wp-block-editor',
-			'wp-components',
-			'wp-i18n',
-		),
-		ELB_ASTRO_VERSION . '.' . (string) filemtime( $script_path ),
-		true
-	);
+	$section_script = ELB_ASTRO_DIR . '/assets/js/blocks/section.js';
+	if ( file_exists( $section_script ) ) {
+		wp_register_script(
+			'elb-astro-section-editor',
+			ELB_ASTRO_URI . '/assets/js/blocks/section.js',
+			$deps,
+			ELB_ASTRO_VERSION . '.' . (string) filemtime( $section_script ),
+			true
+		);
 
-	register_block_type(
-		'elb/section-title',
-		array(
-			'editor_script'   => 'elb-astro-section-title-editor',
-			'render_callback' => 'elb_astro_render_section_title_block',
-			'supports'        => array(
-				'align'  => array( 'wide', 'full' ),
-				'anchor' => true,
-				'html'   => false,
-			),
-			'attributes'      => array(
-				'anchor'  => array(
-					'type'    => 'string',
-					'default' => '',
+		register_block_type(
+			'elb/section',
+			array(
+				'title'           => __( 'Section', 'elb-astro' ),
+				'category'        => 'design',
+				'description'     => __( 'Section pleine largeur avec fond, titre stylé et contenu.', 'elb-astro' ),
+				'editor_script'   => 'elb-astro-section-editor',
+				'render_callback' => 'elb_astro_render_section_block',
+				'supports'        => array(
+					'anchor'  => true,
+					'html'    => false,
+					'color'   => array(
+						'background' => true,
+						'text'       => false,
+					),
+					'spacing' => array(
+						'padding' => true,
+					),
 				),
-				'title'   => array(
-					'type'    => 'string',
-					'default' => '',
+				'attributes'      => array(
+					'anchor'  => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+					'title'   => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+					'variant' => array(
+						'type'    => 'string',
+						'default' => 'dark',
+					),
+					'tagName' => array(
+						'type'    => 'string',
+						'default' => 'h2',
+					),
+					'lines'   => array(
+						'type'    => 'boolean',
+						'default' => true,
+					),
+					'titleBgColor'     => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+					'titleTextColor'   => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+					'contentTextColor' => array(
+						'type'    => 'string',
+						'default' => '',
+					),
 				),
-				'variant' => array(
-					'type'    => 'string',
-					'default' => 'dark',
-				),
-				'tagName' => array(
-					'type'    => 'string',
-					'default' => 'h2',
-				),
-				'lines'   => array(
-					'type'    => 'boolean',
-					'default' => true,
-				),
-			),
-		)
-	);
+			)
+		);
+	}
 }
 add_action( 'init', 'elb_astro_register_blocks' );
 
@@ -247,6 +317,19 @@ function elb_astro_render_section_title_block( $attributes, $content = '', $bloc
 		esc_html( $title ),
 		$right
 	);
+}
+
+/**
+ * Rendu serveur du bloc « Section » (fond pleine largeur + InnerBlocks).
+ *
+ * @param array         $attributes Attributs.
+ * @param string        $content    HTML des blocs internes.
+ * @param WP_Block|null $block      Instance du bloc.
+ * @return string
+ */
+function elb_astro_render_section_block( $attributes, $content = '', $block = null ) {
+	// Le fichier inclut fait déjà `return ...`, donc pas besoin de buffer.
+	return include ELB_ASTRO_DIR . '/blocks/section/render.php';
 }
 
 /**
