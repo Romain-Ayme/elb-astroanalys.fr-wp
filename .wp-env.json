@@ -2,7 +2,8 @@
 	"core": null,
 	"themes": ["./themes/theme-elb-astroanalyses"],
 	"plugins": [
-		"https://downloads.wordpress.org/plugin/contact-form-7.latest-stable.zip"
+		"https://downloads.wordpress.org/plugin/contact-form-7.latest-stable.zip",
+		"./plugins/cf7-time-field"
 	],
 	"testsEnvironment": false,
 	"config": {
