@@ -255,7 +255,7 @@
 		@apply mt-2;
 	}
 
-	/* Navigation bloc : espacement entre items (équivaut à gap-8) */
+	/* Navigation bloc : pas de retour à la ligne dans les items */
 	.wp-block-navigation a.wp-block-navigation-item__content {
 		white-space: nowrap;
 	}
@@ -426,4 +426,29 @@
 }
 .wp-block-navigation .wp-block-navigation__container {
 	gap: calc(var(--spacing) * 8);
+}
+
+/*
+ * Soulignement des liens (hors layer : les styles globaux WP sont non layered
+ * et battent les utilitaires layered). Comportement classique : pas de
+ * soulignement au repos, soulignement au survol, sauf éléments marqués
+ * no-underline / hover:no-underline.
+ */
+a:hover {
+	text-decoration: underline;
+}
+a.no-underline:hover,
+a.hover\:no-underline:hover,
+.page-numbers:hover,
+.submit-btn:hover,
+.post-nav .nav-previous a:hover,
+.post-nav .nav-next a:hover,
+.wp-block-site-title a:hover,
+.wp-block-site-logo a:hover,
+.wp-block-button__link:hover,
+.no-underline .wp-block-button__link:hover {
+	text-decoration: none;
+}
+a.hover\:underline:hover {
+	text-decoration: underline;
 }

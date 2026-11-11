@@ -61,8 +61,7 @@
 		},
 		"elements": {
 			"link": {
-				"typography": { "textDecoration": "none" },
-				":hover": { "typography": { "textDecoration": "underline" } }
+				"typography": { "textDecoration": "none" }
 			},
 			"heading": {
 				"typography": { "fontFamily": "var(--wp--preset--font-family--baskervville)" }
