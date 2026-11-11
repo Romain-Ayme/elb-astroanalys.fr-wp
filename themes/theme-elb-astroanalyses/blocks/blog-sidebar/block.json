@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "elb/blog-sidebar",
+	"title": "Barre latérale du blog",
+	"category": "design",
+	"description": "Barre latérale du blog (bloc dynamique du thème).",
+	"render": "file:./render.php",
+	"supports": {
+		"html": false
+	}
+}

@@ -1,24 +1,7 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
 <!-- wp:group {"tagName":"main","className":"site-main mx-auto w-full max-w-(--max-width) px-6 py-12 md:px-8 md:py-16","layout":{"type":"default"},"anchor":"main"} -->
-<main id="main" class="wp-block-group site-main mx-auto w-full max-w-(--max-width) px-6 py-12 md:px-8 md:py-16"><!-- wp:query {"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","inherit":true},"layout":{"type":"default"}} -->
-<div class="wp-block-query"><!-- wp:post-template -->
-<!-- wp:post-title {"isLink":true,"className":"section-title section-title-dark text-2xl"} /-->
-<!-- wp:post-excerpt /-->
-<!-- /wp:post-template -->
-
-<!-- wp:query-pagination -->
-<!-- wp:query-pagination-previous /-->
-<!-- wp:query-pagination-numbers /-->
-<!-- wp:query-pagination-next /-->
-<!-- /wp:query-pagination -->
-
-<!-- wp:query-no-results -->
-<!-- wp:paragraph -->
-<p>Aucun article pour le moment.</p>
-<!-- /wp:paragraph -->
-<!-- /wp:query-no-results --></div>
-<!-- /wp:query --></main>
+<main id="main" class="wp-block-group site-main mx-auto w-full max-w-(--max-width) px-6 py-12 md:px-8 md:py-16"><!-- wp:elb/blog-list /--></main>
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

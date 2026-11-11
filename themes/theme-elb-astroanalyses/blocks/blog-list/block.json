@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "elb/blog-list",
+	"title": "Liste d'articles",
+	"category": "design",
+	"description": "Liste d'articles (bloc dynamique du thème).",
+	"render": "file:./render.php",
+	"supports": {
+		"html": false
+	}
+}

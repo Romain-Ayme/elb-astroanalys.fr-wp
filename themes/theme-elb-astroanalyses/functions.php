@@ -107,6 +107,10 @@ add_action( 'after_setup_theme', 'elb_astro_setup' );
  * ait les bonnes dépendances (wp-block-editor, etc.) — sinon le bloc casse dans Gutenberg.
  */
 function elb_astro_register_blocks() {
+	foreach ( array( 'blog-list', 'blog-sidebar', 'single-article' ) as $block ) {
+		register_block_type( ELB_ASTRO_DIR . '/blocks/' . $block );
+	}
+
 	$deps = array(
 		'wp-blocks',
 		'wp-element',
