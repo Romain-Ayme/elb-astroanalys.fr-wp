@@ -1,6 +1,9 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/theme.json",
 	"version": 3,
+	"customTemplates": [
+		{ "name": "page-mentions-legales", "title": "Mentions légales", "postTypes": [ "page" ] }
+	],
 	"settings": {
 		"color": {
 			"palette": [
@@ -57,6 +60,10 @@
 			"fontFamily": "var(--wp--preset--font-family--baskervville)"
 		},
 		"elements": {
+			"link": {
+				"typography": { "textDecoration": "none" },
+				":hover": { "typography": { "textDecoration": "underline" } }
+			},
 			"heading": {
 				"typography": { "fontFamily": "var(--wp--preset--font-family--baskervville)" }
 			},

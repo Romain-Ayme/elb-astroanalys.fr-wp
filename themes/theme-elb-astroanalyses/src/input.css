@@ -34,6 +34,11 @@
 		@apply flex min-h-dvh flex-col bg-(--color-bg) text-(--color-text-dark) antialiased overflow-x-hidden;
 	}
 
+	/* Mode bloc : .wp-site-blocks enveloppe header/main/footer (pied de page en bas). */
+	.wp-site-blocks {
+		@apply flex min-h-dvh flex-1 flex-col;
+	}
+
 	#main {
 		@apply flex-1;
 	}
@@ -250,6 +255,11 @@
 		@apply mt-2;
 	}
 
+	/* Navigation bloc : espacement entre items (équivaut à gap-8) */
+	.wp-block-navigation a.wp-block-navigation-item__content {
+		white-space: nowrap;
+	}
+
 	/* Nav: état scrollspy */
 	#primary-menu a.is-active,
 	#mobile-menu-list a.is-active {
@@ -407,4 +417,13 @@
 	.post-nav-card__title {
 		@apply line-clamp-2 text-base font-semibold leading-snug tracking-tight text-(--color-text-dark);
 	}
+}
+
+/* Hors layer : le style WP des liens de navigation (inherit) est non layered. */
+.wp-block-navigation a.wp-block-navigation-item__content:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+.wp-block-navigation .wp-block-navigation__container {
+	gap: calc(var(--spacing) * 8);
 }
