@@ -9,11 +9,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ELB_ASTRO_VERSION', '1.0.0' );
+define( 'ELB_ASTRO_VERSION', '2.0.0' );
 define( 'ELB_ASTRO_DIR', get_template_directory() );
 define( 'ELB_ASTRO_URI', get_template_directory_uri() );
 
-require_once ELB_ASTRO_DIR . '/inc/section-title.php';
 require_once ELB_ASTRO_DIR . '/inc/section-migration.php';
 require_once ELB_ASTRO_DIR . '/inc/cf7-default-form.php';
 require_once ELB_ASTRO_DIR . '/inc/navigation.php';
@@ -140,50 +139,6 @@ function elb_astro_register_block_styles() {
 	);
 }
 add_action( 'init', 'elb_astro_register_block_styles' );
-
-/**
- * Add body classes for front page sections.
- */
-function elb_astro_body_class( $classes ) {
-	if ( is_front_page() ) {
-		$classes[] = 'front-page';
-	}
-	return $classes;
-}
-add_filter( 'body_class', 'elb_astro_body_class' );
-
-/**
- * Handle fallback contact form submission (when CF7 is not active).
- */
-function elb_astro_contact_fallback_handler() {
-	if ( ! isset( $_POST['elb_contact_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['elb_contact_nonce'] ) ), 'elb_contact_fallback' ) ) {
-		wp_safe_redirect( home_url( '/#contact' ) );
-		exit;
-	}
-	$to      = get_option( 'admin_email' );
-	$subject = sprintf(
-		/* translators: 1: prénom, 2: nom */
-		__( 'Nouvelle demande de consultation - %1$s %2$s', 'elb-astro' ),
-		isset( $_POST['prenom'] ) ? sanitize_text_field( wp_unslash( $_POST['prenom'] ) ) : '',
-		isset( $_POST['nom'] ) ? sanitize_text_field( wp_unslash( $_POST['nom'] ) ) : ''
-	);
-	$body = sprintf(
-		"Prénom: %s\nNom: %s\nEmail: %s\nChoix de séance: %s\nLieu de naissance: %s\nDate: %s\nHeure: %s\nCommentaire: %s",
-		isset( $_POST['prenom'] ) ? sanitize_text_field( wp_unslash( $_POST['prenom'] ) ) : '',
-		isset( $_POST['nom'] ) ? sanitize_text_field( wp_unslash( $_POST['nom'] ) ) : '',
-		isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '',
-		isset( $_POST['seance'] ) ? sanitize_text_field( wp_unslash( $_POST['seance'] ) ) : '',
-		isset( $_POST['lieu'] ) ? sanitize_text_field( wp_unslash( $_POST['lieu'] ) ) : '',
-		isset( $_POST['date_naissance'] ) ? sanitize_text_field( wp_unslash( $_POST['date_naissance'] ) ) : '',
-		isset( $_POST['heure_naissance'] ) ? sanitize_text_field( wp_unslash( $_POST['heure_naissance'] ) ) : '',
-		isset( $_POST['commentaire'] ) ? sanitize_textarea_field( wp_unslash( $_POST['commentaire'] ) ) : ''
-	);
-	wp_mail( $to, $subject, $body );
-	wp_safe_redirect( home_url( '/#contact?sent=1' ) );
-	exit;
-}
-add_action( 'admin_post_nopriv_elb_contact_fallback', 'elb_astro_contact_fallback_handler' );
-add_action( 'admin_post_elb_contact_fallback', 'elb_astro_contact_fallback_handler' );
 
 /**
  * Shortcode [elb_year] : année courante (utilisé dans les parties de modèle).

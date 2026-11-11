@@ -25,17 +25,32 @@ function elb_astro_inject_navigation_ref( $content ) {
 	if ( ! is_string( $content ) || false === strpos( $content, '<!-- wp:navigation {' ) ) {
 		return $content;
 	}
-	$nav = get_page_by_path( 'menu-principal', OBJECT, 'wp_navigation' );
-	if ( ! $nav ) {
+	// Uniquement un menu PUBLIÉ (get_page_by_path renverrait aussi un brouillon / une corbeille).
+	$found = get_posts(
+		array(
+			'post_type'              => 'wp_navigation',
+			'name'                   => 'menu-principal',
+			'post_status'            => 'publish',
+			'posts_per_page'         => 1,
+			'orderby'                => 'ID',
+			'order'                  => 'DESC',
+			'no_found_rows'          => true,
+			'update_post_term_cache' => false,
+		)
+	);
+	if ( empty( $found ) ) {
 		return $content;
 	}
+	$nav = $found[0];
 	return preg_replace_callback(
 		'/<!-- wp:navigation \{([^\n]*?)(\/?-->)/',
 		static function ( $m ) use ( $nav ) {
 			if ( false !== strpos( $m[1], '"ref"' ) ) {
 				return $m[0];
 			}
-			return '<!-- wp:navigation {"ref":' . (int) $nav->ID . ',' . $m[1] . $m[2];
+			// Attributs vides (`{}`) : pas de virgule, sinon JSON invalide.
+			$sep = ( 0 === strpos( ltrim( $m[1] ), '}' ) ) ? '' : ',';
+			return '<!-- wp:navigation {"ref":' . (int) $nav->ID . $sep . $m[1] . $m[2];
 		},
 		$content,
 		1

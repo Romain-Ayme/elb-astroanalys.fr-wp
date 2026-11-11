@@ -10,7 +10,10 @@ if ( ! $menu_id ) {
 	WP_CLI::error( "Aucun menu à l'emplacement 'primary'." );
 }
 $items = wp_get_nav_menu_items( $menu_id );
-$out   = '';
+if ( false === $items || is_wp_error( $items ) ) {
+	WP_CLI::error( "Menu #$menu_id introuvable ou illisible (wp_get_nav_menu_items a échoué)." );
+}
+$blocks = array();
 foreach ( $items as $item ) {
 	if ( (int) $item->menu_item_parent ) {
 		continue; // menu plat uniquement.
@@ -20,13 +23,20 @@ foreach ( $items as $item ) {
 	if ( '' === $url || '#' === $url[0] || ( strlen( $url ) > 1 && '/' === $url[0] && '#' === $url[1] ) ) {
 		$url = home_url( '/' ) . ltrim( $url, '/' );
 	}
-	$attrs = array(
-		'label' => $item->title,
-		'url'   => $url,
-		'kind'  => 'custom',
+	// serialize_blocks() échappe correctement les `--` et guillemets des libellés.
+	$blocks[] = array(
+		'blockName'    => 'core/navigation-link',
+		'attrs'        => array(
+			'label' => $item->title,
+			'url'   => $url,
+			'kind'  => 'custom',
+		),
+		'innerBlocks'  => array(),
+		'innerHTML'    => '',
+		'innerContent' => array(),
 	);
-	$out .= '<!-- wp:navigation-link ' . wp_json_encode( $attrs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . ' /-->' . "\n";
 }
+$out = implode( "\n", array_map( 'serialize_block', $blocks ) ) . "\n";
 $existing = get_page_by_path( 'menu-principal', OBJECT, 'wp_navigation' );
 $args     = array(
 	'post_type'    => 'wp_navigation',
@@ -46,4 +56,4 @@ if ( $existing ) {
 if ( is_wp_error( $id ) ) {
 	WP_CLI::error( $id->get_error_message() );
 }
-WP_CLI::success( "wp_navigation #$id : " . count( $items ) . ' éléments.' );
+WP_CLI::success( "wp_navigation #$id : " . count( $blocks ) . ' éléments.' );

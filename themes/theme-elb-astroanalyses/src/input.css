@@ -263,7 +263,7 @@
 	/* Nav: état scrollspy */
 	/* !important : la couleur de texte du bloc Navigation est elle-même !important */
 	.wp-block-navigation a.is-active {
-		@apply !text-white;
+		@apply !text-(--color-white);
 	}
 
 	/* Style de bloc « Alinéa » (core/paragraph) */
