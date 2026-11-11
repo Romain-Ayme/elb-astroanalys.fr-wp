@@ -28,7 +28,7 @@ $anchor_raw = isset( $attributes['anchor'] ) ? trim( (string) $attributes['ancho
 $anchor_id  = $anchor_raw !== '' ? sanitize_title( $anchor_raw ) : '';
 
 if ( $title === '' && $anchor_id === '' ) {
-	return '';
+	return;
 }
 
 $wrapper_classes = 'section-title-sides scroll-mt-24';
@@ -52,15 +52,22 @@ if ( function_exists( 'get_block_wrapper_attributes' ) ) {
 }
 
 if ( $title === '' ) {
-	return '<div ' . $wrapper_attrs . '></div>';
+	echo '<div ' . $wrapper_attrs . '></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	return;
 }
 
-$tag         = tag_escape( $tagName );
-$title_class = 'section-title section-title-' . $variant . ' text-2xl md:text-4xl font-bold uppercase whitespace-nowrap';
+$tag = tag_escape( $tagName );
+
+// Couleur de texte native (supports.color.text) : posée sur le conteneur par
+// get_block_wrapper_attributes ; elle remplace alors la couleur de la variante.
+$has_native_text = ! empty( $attributes['textColor'] ) || ! empty( $attributes['style']['color']['text'] );
+
+$title_class = 'section-title' . ( $has_native_text ? '' : ' section-title-' . $variant ) . ' text-2xl md:text-4xl font-bold uppercase whitespace-nowrap';
 
 $line_markup = $lines ? '<div class="section-title-sides-line" aria-hidden="true"></div>' : '';
 
-return sprintf(
+// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+printf(
 	'<div %1$s>%2$s<%3$s class="%4$s">%5$s</%3$s>%2$s</div>',
 	$wrapper_attrs,
 	$line_markup,

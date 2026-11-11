@@ -13,6 +13,12 @@ $attributes = isset( $attributes ) && is_array( $attributes ) ? $attributes : ar
 $block      = isset( $block ) && $block instanceof WP_Block ? $block : null;
 $content    = isset( $content ) ? (string) $content : '';
 
+// Anciens attributs hex (contenu pas encore réécrit) : normalement déjà migrés par le
+// filtre render_block_data (inc/section-migration.php) ; filet de sécurité ici.
+if ( function_exists( 'elb_astro_migrate_section_attrs' ) && elb_astro_section_has_legacy_attrs( $attributes ) ) {
+	$attributes = elb_astro_migrate_section_attrs( $attributes );
+}
+
 $title   = isset( $attributes['title'] ) ? trim( wp_strip_all_tags( (string) $attributes['title'] ) ) : '';
 $variant = isset( $attributes['variant'] ) ? (string) $attributes['variant'] : 'dark';
 $lines   = isset( $attributes['lines'] ) ? (bool) $attributes['lines'] : true;
@@ -27,20 +33,30 @@ if ( ! in_array( $tagName, array( 'h2', 'h3', 'h4' ), true ) ) {
 	$tagName = 'h2';
 }
 
-$elb_sanitize_section_color = static function ( $c ) {
-	$c = trim( (string) $c );
-	if ( $c === '' ) {
-		return '';
+/**
+ * Couleur pour CSS : slug de palette → var(--wp--preset--color--slug) ; sinon hex validé ; sinon ''.
+ */
+$elb_section_color = static function ( $slug, $custom ) {
+	$slug = trim( (string) $slug );
+	if ( $slug !== '' && preg_match( '/^[a-z0-9-]+$/', $slug ) ) {
+		return 'var(--wp--preset--color--' . $slug . ')';
 	}
-	if ( preg_match( '/^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$/', $c ) ) {
-		return strtolower( $c );
-	}
-	return '';
+	return elb_astro_sanitize_hex_color( $custom );
 };
 
-$title_bg   = $elb_sanitize_section_color( isset( $attributes['titleBgColor'] ) ? $attributes['titleBgColor'] : '' );
-$title_tx   = $elb_sanitize_section_color( isset( $attributes['titleTextColor'] ) ? $attributes['titleTextColor'] : '' );
-$content_tx = $elb_sanitize_section_color( isset( $attributes['contentTextColor'] ) ? $attributes['contentTextColor'] : '' );
+$title_bg   = $elb_section_color(
+	isset( $attributes['titleBandColor'] ) ? $attributes['titleBandColor'] : '',
+	isset( $attributes['customTitleBandColor'] ) ? $attributes['customTitleBandColor'] : ''
+);
+$title_tx   = $elb_section_color(
+	isset( $attributes['titleColor'] ) ? $attributes['titleColor'] : '',
+	isset( $attributes['customTitleColor'] ) ? $attributes['customTitleColor'] : ''
+);
+// Couleur de texte native (supports.color.text, sérialisation désactivée) : appliquée au corps.
+$content_tx = $elb_section_color(
+	isset( $attributes['textColor'] ) ? $attributes['textColor'] : '',
+	isset( $attributes['style']['color']['text'] ) ? $attributes['style']['color']['text'] : ''
+);
 
 $section_classes = 'elb-section elb-section--bleed scroll-mt-24';
 if ( function_exists( 'get_block_wrapper_attributes' ) ) {
@@ -133,4 +149,4 @@ if ( $title !== '' && $title_bg !== '' ) {
 	$out .= '<div class="' . esc_attr( $body_class ) . '"' . $body_style . '>' . $content . '</div></div>';
 }
 
-return '<section ' . $wrapper_attrs . '>' . $out . '</section>';
+echo '<section ' . $wrapper_attrs . '>' . $out . '</section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributs échappés par get_block_wrapper_attributes, contenu des blocs internes.

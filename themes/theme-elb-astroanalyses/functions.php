@@ -15,6 +15,7 @@ define( 'ELB_ASTRO_URI', get_template_directory_uri() );
 
 require_once ELB_ASTRO_DIR . '/inc/customizer.php';
 require_once ELB_ASTRO_DIR . '/inc/section-title.php';
+require_once ELB_ASTRO_DIR . '/inc/section-migration.php';
 require_once ELB_ASTRO_DIR . '/inc/cf7-default-form.php';
 
 /**
@@ -103,8 +104,10 @@ add_action( 'after_setup_theme', 'elb_astro_setup' );
 /**
  * Register theme blocks.
  *
- * Enregistrement explicite (pas seulement block.json) pour que le script éditeur
- * ait les bonnes dépendances (wp-block-editor, etc.) — sinon le bloc casse dans Gutenberg.
+ * Tous les blocs sont enregistrés depuis leur block.json. Pour « Section » et
+ * « Titre stylé », le script éditeur est enregistré ici d'abord (avec ses dépendances
+ * wp-block-editor, etc.) et block.json le référence par son handle — sans ces
+ * dépendances explicites le bloc casse dans Gutenberg.
  */
 function elb_astro_register_blocks() {
 	foreach ( array( 'blog-list', 'blog-sidebar', 'single-article' ) as $block ) {
@@ -116,219 +119,33 @@ function elb_astro_register_blocks() {
 		'wp-element',
 		'wp-block-editor',
 		'wp-components',
+		'wp-data',
 		'wp-i18n',
 	);
 
-	$script_path = ELB_ASTRO_DIR . '/assets/js/blocks/section-title.js';
-	if ( file_exists( $script_path ) ) {
+	$editor_blocks = array(
+		'section-title' => 'elb-astro-section-title-editor',
+		'section'       => 'elb-astro-section-editor',
+	);
+	foreach ( $editor_blocks as $block => $handle ) {
+		$script_path = ELB_ASTRO_DIR . '/assets/js/blocks/' . $block . '.js';
+		if ( ! file_exists( $script_path ) ) {
+			continue;
+		}
 		wp_register_script(
-			'elb-astro-section-title-editor',
-			ELB_ASTRO_URI . '/assets/js/blocks/section-title.js',
+			$handle,
+			ELB_ASTRO_URI . '/assets/js/blocks/' . $block . '.js',
 			$deps,
 			ELB_ASTRO_VERSION . '.' . (string) filemtime( $script_path ),
 			true
 		);
-
-		register_block_type(
-			'elb/section-title',
-			array(
-				'editor_script'   => 'elb-astro-section-title-editor',
-				'render_callback' => 'elb_astro_render_section_title_block',
-				'supports'        => array(
-					'align'  => array( 'wide', 'full' ),
-					'anchor' => true,
-					'html'   => false,
-				),
-				'attributes'      => array(
-					'anchor'  => array(
-						'type'    => 'string',
-						'default' => '',
-					),
-					'title'   => array(
-						'type'    => 'string',
-						'default' => '',
-					),
-					'variant' => array(
-						'type'    => 'string',
-						'default' => 'dark',
-					),
-					'tagName' => array(
-						'type'    => 'string',
-						'default' => 'h2',
-					),
-					'lines'   => array(
-						'type'    => 'boolean',
-						'default' => true,
-					),
-				),
-			)
-		);
+		register_block_type( ELB_ASTRO_DIR . '/blocks/' . $block );
 	}
 
-	$section_script = ELB_ASTRO_DIR . '/assets/js/blocks/section.js';
-	if ( file_exists( $section_script ) ) {
-		wp_register_script(
-			'elb-astro-section-editor',
-			ELB_ASTRO_URI . '/assets/js/blocks/section.js',
-			$deps,
-			ELB_ASTRO_VERSION . '.' . (string) filemtime( $section_script ),
-			true
-		);
-
-		register_block_type(
-			'elb/section',
-			array(
-				'title'           => __( 'Section', 'elb-astro' ),
-				'category'        => 'design',
-				'description'     => __( 'Section pleine largeur avec fond, titre stylé et contenu.', 'elb-astro' ),
-				'editor_script'   => 'elb-astro-section-editor',
-				'render_callback' => 'elb_astro_render_section_block',
-				'supports'        => array(
-					'anchor'  => true,
-					'html'    => false,
-					'color'   => array(
-						'background' => true,
-						'text'       => false,
-					),
-					'spacing' => array(
-						'padding' => true,
-					),
-				),
-				'attributes'      => array(
-					'anchor'  => array(
-						'type'    => 'string',
-						'default' => '',
-					),
-					'title'   => array(
-						'type'    => 'string',
-						'default' => '',
-					),
-					'variant' => array(
-						'type'    => 'string',
-						'default' => 'dark',
-					),
-					'tagName' => array(
-						'type'    => 'string',
-						'default' => 'h2',
-					),
-					'lines'   => array(
-						'type'    => 'boolean',
-						'default' => true,
-					),
-					'titleBgColor'     => array(
-						'type'    => 'string',
-						'default' => '',
-					),
-					'titleTextColor'   => array(
-						'type'    => 'string',
-						'default' => '',
-					),
-					'contentTextColor' => array(
-						'type'    => 'string',
-						'default' => '',
-					),
-				),
-			)
-		);
-	}
+	// Palette du theme.json pour la migration côté éditeur (deprecated de elb/section).
+	elb_astro_section_editor_palette_script();
 }
 add_action( 'init', 'elb_astro_register_blocks' );
-
-/**
- * Rendu serveur du bloc « Titre stylé ».
- *
- * @param array    $attributes Block attributes.
- * @param string   $content    Block inner content (vide pour ce bloc).
- * @param WP_Block $block      Instance du bloc (pour id d’ancre, alignement, etc.).
- * @return string
- */
-function elb_astro_render_section_title_block( $attributes, $content = '', $block = null ) {
-	$attributes = is_array( $attributes ) ? $attributes : array();
-
-	// RichText peut enregistrer du HTML minimal ; on n’affiche que du texte.
-	$title   = isset( $attributes['title'] ) ? trim( wp_strip_all_tags( (string) $attributes['title'] ) ) : '';
-	$variant = isset( $attributes['variant'] ) ? (string) $attributes['variant'] : 'dark';
-	$lines   = isset( $attributes['lines'] ) ? (bool) $attributes['lines'] : true;
-	$tagName = isset( $attributes['tagName'] ) ? (string) $attributes['tagName'] : 'h2';
-
-	if ( ! in_array( $variant, array( 'light', 'dark' ), true ) ) {
-		$variant = 'dark';
-	}
-	if ( ! in_array( $tagName, array( 'h2', 'h3', 'h4' ), true ) ) {
-		$tagName = 'h2';
-	}
-
-	$anchor_raw = isset( $attributes['anchor'] ) ? trim( (string) $attributes['anchor'] ) : '';
-	$anchor_id  = $anchor_raw !== '' ? sanitize_title( $anchor_raw ) : '';
-
-	// Sans titre ni ancre : rien à afficher.
-	if ( $title === '' && $anchor_id === '' ) {
-		return '';
-	}
-
-	$wrapper_classes = 'section-title-sides scroll-mt-24';
-	if ( $title === '' ) {
-		$wrapper_classes .= ' elb-section-title-anchor-only';
-	}
-
-	$wrapper_args = array( 'class' => $wrapper_classes );
-	if ( $anchor_id !== '' ) {
-		// Forcer l’id (liens menu #accueil, #contact, etc.) — ne pas dépendre seulement du contexte $block.
-		$wrapper_args['id'] = $anchor_id;
-	}
-
-	$wrapper_attrs = '';
-	if ( function_exists( 'get_block_wrapper_attributes' ) ) {
-		$wrapper_attrs = get_block_wrapper_attributes(
-			$wrapper_args,
-			$block instanceof WP_Block ? $block : null
-		);
-	} else {
-		$wrapper_attrs = 'class="' . esc_attr( $wrapper_classes . ' wp-block-elb-section-title' ) . '"';
-		if ( $anchor_id !== '' ) {
-			$wrapper_attrs .= ' id="' . esc_attr( $anchor_id ) . '"';
-		}
-	}
-
-	// Cible de navigation seule (ancre sans titre visible).
-	if ( $title === '' ) {
-		return '<div ' . $wrapper_attrs . '></div>';
-	}
-
-	$tag         = tag_escape( $tagName );
-	$title_class = 'section-title section-title-' . $variant . ' text-2xl md:text-4xl font-bold uppercase whitespace-nowrap';
-
-	$left_right_lines = '';
-	if ( $lines ) {
-		$left_right_lines = '<div class="section-title-sides-line" aria-hidden="true"></div>';
-	}
-
-	$left  = $lines ? $left_right_lines : '';
-	$right = $lines ? $left_right_lines : '';
-
-	return sprintf(
-		'<div %1$s>%2$s<%3$s class="%4$s">%5$s</%3$s>%6$s</div>',
-		$wrapper_attrs,
-		$left,
-		$tag,
-		esc_attr( $title_class ),
-		esc_html( $title ),
-		$right
-	);
-}
-
-/**
- * Rendu serveur du bloc « Section » (fond pleine largeur + InnerBlocks).
- *
- * @param array         $attributes Attributs.
- * @param string        $content    HTML des blocs internes.
- * @param WP_Block|null $block      Instance du bloc.
- * @return string
- */
-function elb_astro_render_section_block( $attributes, $content = '', $block = null ) {
-	// Le fichier inclut fait déjà `return ...`, donc pas besoin de buffer.
-	return include ELB_ASTRO_DIR . '/blocks/section/render.php';
-}
 
 /**
  * Add body classes for front page sections.

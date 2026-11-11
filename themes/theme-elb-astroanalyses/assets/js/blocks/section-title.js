@@ -1,5 +1,6 @@
 /**
  * Editor script for dynamic block "elb/section-title".
+ * Métadonnées (attributs, supports dont color.text) : blocks/section-title/block.json.
  */
 
 ;(function (wp) {
@@ -10,27 +11,6 @@
 	const { __ } = wp.i18n
 
 	registerBlockType("elb/section-title", {
-		title: __("Titre stylé", "elb-astro"),
-		category: "design",
-		icon: "heading",
-		attributes: {
-			title: {
-				type: "string",
-				default: "",
-			},
-			variant: {
-				type: "string",
-				default: "dark",
-			},
-			tagName: {
-				type: "string",
-				default: "h2",
-			},
-			lines: {
-				type: "boolean",
-				default: true,
-			},
-		},
 		edit: function (props) {
 			const { attributes, setAttributes } = props
 			const blockProps = useBlockProps()
@@ -39,6 +19,16 @@
 			const variant = attributes.variant || "dark"
 			const tagName = attributes.tagName || "h2"
 			const lines = !!attributes.lines
+			// Couleur de texte native (posée sur le conteneur par useBlockProps) :
+			// elle remplace la couleur de la variante.
+			const hasNativeText = !!(
+				attributes.textColor ||
+				(attributes.style && attributes.style.color && attributes.style.color.text)
+			)
+			const headingClass =
+				"section-title" +
+				(hasNativeText ? "" : " section-title-" + variant) +
+				" text-2xl md:text-4xl font-bold uppercase whitespace-nowrap"
 
 			return createElement(
 				"div",
@@ -51,6 +41,10 @@
 						{ title: __("Réglages", "elb-astro") },
 						createElement(SelectControl, {
 							label: __("Style", "elb-astro"),
+							help: __(
+								"Ignoré si une couleur de texte est choisie (Styles → Couleur).",
+								"elb-astro",
+							),
 							value: variant,
 							options: [
 								{ label: __("Sombre", "elb-astro"), value: "dark" },
@@ -91,10 +85,7 @@
 							}),
 							createElement(RichText, {
 								tagName: tagName,
-								className:
-									"section-title section-title-" +
-									variant +
-									" text-2xl md:text-4xl font-bold uppercase whitespace-nowrap",
+								className: headingClass,
 								value: title,
 								multiline: false,
 								allowedFormats: [],
@@ -102,7 +93,6 @@
 									setAttributes({ title: nextTitle })
 								},
 								placeholder: "--- titre ---",
-								keepPlaceholderOnFocus: true,
 							}),
 							createElement("div", {
 								className: "section-title-sides-line",
@@ -111,10 +101,7 @@
 						)
 					: createElement(RichText, {
 							tagName: tagName,
-							className:
-								"section-title section-title-" +
-								variant +
-								" text-2xl md:text-4xl font-bold uppercase whitespace-nowrap",
+							className: headingClass,
 							value: title,
 							multiline: false,
 							allowedFormats: [],
@@ -122,7 +109,6 @@
 								setAttributes({ title: nextTitle })
 							},
 							placeholder: "--- titre ---",
-							keepPlaceholderOnFocus: true,
 						}),
 			)
 		},

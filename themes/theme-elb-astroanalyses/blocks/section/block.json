@@ -1,0 +1,59 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "elb/section",
+	"title": "Section",
+	"category": "design",
+	"icon": "align-full-width",
+	"description": "Section pleine largeur avec fond, titre stylé et contenu.",
+	"textdomain": "elb-astro",
+	"attributes": {
+		"anchor": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"variant": {
+			"type": "string",
+			"default": "dark"
+		},
+		"tagName": {
+			"type": "string",
+			"default": "h2"
+		},
+		"lines": {
+			"type": "boolean",
+			"default": true
+		},
+		"titleBandColor": {
+			"type": "string"
+		},
+		"customTitleBandColor": {
+			"type": "string"
+		},
+		"titleColor": {
+			"type": "string"
+		},
+		"customTitleColor": {
+			"type": "string"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"html": false,
+		"color": {
+			"background": true,
+			"text": true,
+			"__experimentalSkipSerialization": [ "text" ]
+		},
+		"spacing": {
+			"padding": true
+		}
+	},
+	"editorScript": "elb-astro-section-editor",
+	"render": "file:./render.php"
+}
