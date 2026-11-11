@@ -65,6 +65,12 @@
 }
 
 @layer components {
+	/* Bloc template-part de l'en-tête : le wrapper doit être collant. */
+	header.wp-block-template-part {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+	}
 	/* Contenu Gutenberg (front-page.php + pages/articles) */
 	.entry-content {
 		@apply mx-auto max-w-(--max-width) px-6 md:px-8;

@@ -401,3 +401,13 @@ function elb_astro_year_shortcode() {
 	return esc_html( wp_date( 'Y' ) );
 }
 add_shortcode( 'elb_year', 'elb_astro_year_shortcode' );
+
+/**
+ * Shortcode [elb_site_name] : titre du site.
+ *
+ * @return string
+ */
+function elb_astro_site_name_shortcode() {
+	return esc_html( get_bloginfo( 'name' ) );
+}
+add_shortcode( 'elb_site_name', 'elb_astro_site_name_shortcode' );

@@ -15,9 +15,14 @@ foreach ( $items as $item ) {
 	if ( (int) $item->menu_item_parent ) {
 		continue; // menu plat uniquement.
 	}
+	$url = (string) $item->url;
+	// Même règle que elb_astro_onepage_menu_url() : ancres nues -> page d'accueil.
+	if ( '' === $url || '#' === $url[0] || ( strlen( $url ) > 1 && '/' === $url[0] && '#' === $url[1] ) ) {
+		$url = home_url( '/' ) . ltrim( $url, '/' );
+	}
 	$attrs = array(
 		'label' => $item->title,
-		'url'   => $item->url,
+		'url'   => $url,
 		'kind'  => 'custom',
 	);
 	$out .= '<!-- wp:navigation-link ' . wp_json_encode( $attrs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . ' /-->' . "\n";
@@ -26,13 +31,14 @@ $existing = get_page_by_path( 'menu-principal', OBJECT, 'wp_navigation' );
 $args     = array(
 	'post_type'    => 'wp_navigation',
 	'post_status'  => 'publish',
-	'post_title'   => 'Menu principal',
+	'post_title'   => wp_slash( 'Menu principal' ),
 	'post_name'    => 'menu-principal',
-	'post_content' => $out,
+	'post_content' => wp_slash( $out ),
 );
 if ( $existing ) {
 	$args['ID']        = $existing->ID;
-	$args['post_date'] = current_time( 'mysql' ); // reste le plus récent.
+	$args['post_date']     = current_time( 'mysql' ); // reste le plus récent.
+	$args['post_date_gmt'] = current_time( 'mysql', true );
 	$id                = wp_update_post( $args, true );
 } else {
 	$id = wp_insert_post( $args, true );
