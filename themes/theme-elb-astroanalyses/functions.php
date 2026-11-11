@@ -13,7 +13,6 @@ define( 'ELB_ASTRO_VERSION', '1.0.0' );
 define( 'ELB_ASTRO_DIR', get_template_directory() );
 define( 'ELB_ASTRO_URI', get_template_directory_uri() );
 
-require_once ELB_ASTRO_DIR . '/inc/customizer.php';
 require_once ELB_ASTRO_DIR . '/inc/section-title.php';
 require_once ELB_ASTRO_DIR . '/inc/section-migration.php';
 require_once ELB_ASTRO_DIR . '/inc/cf7-default-form.php';
@@ -56,26 +55,6 @@ function elb_astro_register_menus() {
 	);
 }
 add_action( 'after_setup_theme', 'elb_astro_register_menus' );
-
-/**
- * One-page menu: make hash-only links point to front page when not on front page.
- * So "Accueil" and "#accueil" work from any page (e.g. Blog, Mentions légales).
- */
-function elb_astro_onepage_menu_url( $items, $args ) {
-	if ( is_front_page() ) {
-		return $items;
-	}
-	$home = home_url( '/' );
-	foreach ( $items as $item ) {
-		$url = isset( $item->url ) ? $item->url : '';
-		// Lien uniquement ancre (#section) ou chemin relatif /#section → cibler la page d'accueil
-		if ( $url === '' || $url[0] === '#' || ( strlen( $url ) > 1 && $url[0] === '/' && $url[1] === '#' ) ) {
-			$item->url = $home . ltrim( $url, '/' );
-		}
-	}
-	return $items;
-}
-add_filter( 'wp_nav_menu_objects', 'elb_astro_onepage_menu_url', 10, 2 );
 
 /**
  * Theme setup.
@@ -148,6 +127,20 @@ function elb_astro_register_blocks() {
 add_action( 'init', 'elb_astro_register_blocks' );
 
 /**
+ * Style de bloc « Alinéa » pour les paragraphes (règle dans src/input.css).
+ */
+function elb_astro_register_block_styles() {
+	register_block_style(
+		'core/paragraph',
+		array(
+			'name'  => 'alinea',
+			'label' => __( 'Alinéa', 'elb-astro' ),
+		)
+	);
+}
+add_action( 'init', 'elb_astro_register_block_styles' );
+
+/**
  * Add body classes for front page sections.
  */
 function elb_astro_body_class( $classes ) {
@@ -190,28 +183,6 @@ function elb_astro_contact_fallback_handler() {
 }
 add_action( 'admin_post_nopriv_elb_contact_fallback', 'elb_astro_contact_fallback_handler' );
 add_action( 'admin_post_elb_contact_fallback', 'elb_astro_contact_fallback_handler' );
-
-/**
- * Fallback menu when no menu is assigned (used in header.php).
- *
- * @param array $args Optional. wp_nav_menu arguments. Uses 'menu_id' and 'menu_class' if provided.
- */
-function elb_astro_fallback_menu( $args = array() ) {
-	$home    = home_url( '/' );
-	$blog_id = (int) get_option( 'page_for_posts' );
-	$blog_url = $blog_id ? get_permalink( $blog_id ) : $home;
-	$menu_id = isset( $args['menu_id'] ) ? $args['menu_id'] : 'primary-menu';
-	$menu_class = isset( $args['menu_class'] ) ? $args['menu_class'] : 'nav-menu';
-	?>
-	<ul class="<?php echo esc_attr( $menu_class ); ?>" id="<?php echo esc_attr( $menu_id ); ?>">
-		<li><a href="<?php echo esc_url( $home ); ?>#accueil"><?php esc_html_e( 'Accueil', 'elb-astro' ); ?></a></li>
-		<li><a href="<?php echo esc_url( $home ); ?>#etude-du-theme"><?php esc_html_e( 'Étude du thème', 'elb-astro' ); ?></a></li>
-		<li><a href="<?php echo esc_url( $home ); ?>#a-propos"><?php esc_html_e( 'À propos', 'elb-astro' ); ?></a></li>
-		<li><a href="<?php echo esc_url( $home ); ?>#contact"><?php esc_html_e( 'Contact', 'elb-astro' ); ?></a></li>
-		<li><a href="<?php echo esc_url( $blog_url ); ?>"><?php esc_html_e( 'Blog', 'elb-astro' ); ?></a></li>
-	</ul>
-	<?php
-}
 
 /**
  * Shortcode [elb_year] : année courante (utilisé dans les parties de modèle).

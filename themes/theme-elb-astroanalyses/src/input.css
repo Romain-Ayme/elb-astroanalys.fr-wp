@@ -261,9 +261,14 @@
 	}
 
 	/* Nav: état scrollspy */
-	#primary-menu a.is-active,
-	#mobile-menu-list a.is-active {
-		@apply text-white;
+	/* !important : la couleur de texte du bloc Navigation est elle-même !important */
+	.wp-block-navigation a.is-active {
+		@apply !text-white;
+	}
+
+	/* Style de bloc « Alinéa » (core/paragraph) */
+	.is-style-alinea {
+		text-indent: 1.5em;
 	}
 
 	/* Pagination WP */
