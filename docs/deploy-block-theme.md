@@ -1,17 +1,24 @@
 # Déploiement du thème bloc (production)
 
-Prérequis : accès administrateur WordPress. Le menu Apparence doit être visible (rôle `administrator`). La cause des menus manquants chez Elisabeth est inconnue : à vérifier avec elle avant la mise en ligne.
+## Avant le jour J (go / no-go)
+- **Droits d'Elisabeth** : le menu Apparence doit être visible pour elle (rôle `administrator`). Cause des menus manquants inconnue : à vérifier avec elle. Sans cela, ne pas déployer.
+- **Menu classique** : il doit être assigné à l'emplacement `primary` en production (`wp menu location list` ; sinon l'assigner depuis un compte admin, Apparence → Menus). Sinon `migrate-navigation.php` s'arrête avec « Aucun menu à l'emplacement 'primary' ».
+- **Sauvegarde** complète (base + fichiers) avec Backup Guard / rempart-backup, et téléchargement du zip du thème actuellement en ligne (le conserver hors serveur, par ex. à côté de la sauvegarde) : c'est le point de retour.
+- Téléverser `tools/migrate-navigation.php` et `tools/migrate-front-page.php` hors du dossier du thème (ils ne sont PAS dans le zip), par ex. dans `~/tools/`.
 
-1. **Sauvegarde** : lancer une sauvegarde complète (base + fichiers) avec Backup Guard / rempart-backup. Télécharger aussi le zip du thème actuellement en ligne (rollback).
-2. **Installer** `themes/theme-elb-astroanalyses.zip` : Apparence → Thèmes → Ajouter → Téléverser. Le slug étant identique, WordPress propose « Remplacer l'actuel par le téléversé » ; sinon remplacer le dossier par SFTP.
-3. **Activer** le thème si nécessaire (il l'est déjà en cas de remplacement).
-4. **Menu** : `wp eval-file tools/migrate-navigation.php` (crée/met à jour le wp_navigation « Menu principal » depuis le menu classique `primary` ; s'arrête avec un message clair s'il n'y en a pas).
-5. **Accueil** : `wp eval-file tools/migrate-front-page.php --user=<admin>` (`--user` obligatoire : sans utilisateur admin, kses filtre les attributs des blocs à l'enregistrement).
-6. **Vérifier** la page Accueil dans l'éditeur (aucun bloc invalide, aucune « tentative de récupération ») et le rendu public (`/`, une page, le blog, un article, 404).
-7. **Vérifier** Apparence → Éditeur → Styles et la liste des modèles.
+## Fenêtre dégradée
+Entre le remplacement du thème (même slug) et la fin des deux scripts, le menu du header et les anciens attributs hexadécimaux des sections sont dans un état intermédiaire. Choisir un créneau à faible trafic ou activer un plugin de maintenance, enchaîner remplacement + deux scripts sans pause, et ne contrôler le site public qu'ensuite.
+
+## Ordre des opérations
+1. **Installer** `themes/theme-elb-astroanalyses.zip` : Apparence → Thèmes → Ajouter → Téléverser, puis « Remplacer l'actuel par le téléversé » (ou remplacement du dossier par SFTP).
+2. **Activer** le thème si besoin (déjà actif en cas de remplacement).
+3. **Menu** : depuis la racine WP, `wp eval-file ~/tools/migrate-navigation.php` (ajouter `--path=<racine WP>` si lancé d'ailleurs). Crée/met à jour le wp_navigation « Menu principal ».
+4. **Accueil et sections** : `wp eval-file ~/tools/migrate-front-page.php --user=<admin>` (`--user` obligatoire : sans utilisateur admin, kses filtre les attributs des blocs). Le script affiche « N bloc(s) migré(s) » par contenu : comparer à l'attendu ; **0 en production = à investiguer**. Il se rabat sur la page de slug `accueil` si `page_on_front` est vide. Le contenu de production peut différer de la restauration locale.
+5. **Supprimer** les scripts téléversés (`~/tools/`).
+6. **Vérifier** la page Accueil dans l'éditeur (aucun bloc invalide ni « tentative de récupération »), le public (`/`, une page, blog, article, 404), puis Apparence → Éditeur → Styles et la liste des modèles.
 
 ## Rollback
-Restaurer la sauvegarde de la base, puis réinstaller le zip précédent du thème (étape 1).
+L'étape 4 réécrit tous les articles/pages contenant `elb/section` (pas seulement Accueil) avec des attributs par slug que l'ANCIEN thème ne sait pas lire. Il faut donc **restaurer la sauvegarde de la base** (obligatoire), puis réinstaller le zip précédent. Cela supprime aussi toute modification faite après la sauvegarde. Contrôler ensuite que `/` répond 200.
 
-## Sans WP-CLI (à décider)
-L'hébergement (OVH Starter) n'a peut-être ni SSH ni WP-CLI. Dans ce cas, exécuter les deux scripts via un mu-plugin temporaire (qui `require` le script puis se supprime) ou via le plugin Code Snippets / WP Crontrol. Les scripts appellent `WP_CLI::` : un shim minimal serait à prévoir. Option non validée.
+## Sans WP-CLI (décision pour l'utilisateur)
+Hébergement OVH Starter : SSH/WP-CLI peut-être absents. Alternative : mu-plugin temporaire ou Code Snippets / WP Crontrol. C'est à l'utilisateur de décider ; aucun shim `WP_CLI::` n'a été écrit (les scripts l'appellent).
