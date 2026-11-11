@@ -1,0 +1,79 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": false,
+		"color": {
+			"palette": [
+				{ "slug": "fond", "name": "Fond vert-jaune", "color": "#999449" },
+				{ "slug": "violet", "name": "Violet", "color": "#3a2750" },
+				{ "slug": "violet-formulaire", "name": "Violet du formulaire", "color": "#3c1d60" },
+				{ "slug": "texte-fonce", "name": "Texte foncé", "color": "#320166" },
+				{ "slug": "texte-clair", "name": "Texte clair", "color": "#999449" },
+				{ "slug": "champs", "name": "Fond des champs", "color": "#9d984b" },
+				{ "slug": "citation", "name": "Citation", "color": "#282828" },
+				{ "slug": "pied-de-page", "name": "Pied de page", "color": "#3a2750" },
+				{ "slug": "blanc", "name": "Blanc", "color": "#ffffff" },
+				{ "slug": "jaune-vif", "name": "Jaune vif", "color": "#cec440" },
+				{ "slug": "jaune-pale", "name": "Jaune pâle", "color": "#e1dda8" }
+			]
+		},
+		"typography": {
+			"lineHeight": true,
+			"fontFamilies": [
+				{
+					"slug": "baskervville",
+					"name": "Baskervville",
+					"fontFamily": "\"Baskervville\", \"Baskerville\", \"Times New Roman\", serif",
+					"fontFace": [
+						{
+							"fontFamily": "Baskervville",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/baskervville-latin-400-normal.woff2" ]
+						},
+						{
+							"fontFamily": "Baskervville",
+							"fontStyle": "italic",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/baskervville-latin-400-italic.woff2" ]
+						}
+					]
+				}
+			]
+		},
+		"layout": {
+			"contentSize": "1210px",
+			"wideSize": "1210px"
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--fond)",
+			"text": "var(--wp--preset--color--texte-fonce)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--baskervville)"
+		},
+		"elements": {
+			"heading": {
+				"typography": { "fontFamily": "var(--wp--preset--font-family--baskervville)" }
+			},
+			"button": {
+				"typography": { "fontFamily": "var(--wp--preset--font-family--baskervville)" }
+			}
+		},
+		"blocks": {
+			"core/quote": {
+				"border": {
+					"left": { "color": "var(--wp--preset--color--violet)", "width": "2px", "style": "solid" }
+				},
+				"color": { "text": "var(--wp--preset--color--citation)" },
+				"typography": { "fontStyle": "italic" },
+				"spacing": { "padding": { "left": "1rem" } }
+			}
+		}
+	}
+}

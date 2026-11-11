@@ -28,15 +28,9 @@ add_filter( 'wpcf7_autop_or_not', '__return_false' );
  */
 function elb_astro_scripts_styles() {
 	wp_enqueue_style(
-		'elb-astro-google-fonts',
-		'https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&display=swap',
-		array(),
-		null
-	);
-	wp_enqueue_style(
 		'elb-astro-main',
 		ELB_ASTRO_URI . '/assets/css/main.css',
-		array( 'elb-astro-google-fonts' ),
+		array(),
 		ELB_ASTRO_VERSION
 	);
 	wp_enqueue_script(

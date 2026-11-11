@@ -6,16 +6,16 @@
 
 @layer theme {
 	:root {
-		--color-bg: #999449;
-		--color-violet: #3a2750;
-		--color-violet-form: #3c1d60;
-		--color-text-dark: #320166;
-		--color-text-light: #999449;
-		--color-placeholder: #9d984b;
-		--color-quote: #282828;
-		--color-footer-bg: #3a2750;
-		--color-white: #fff;
-		--font-main: "Baskervville", "Baskerville", "Times New Roman", serif;
+		--color-bg: var(--wp--preset--color--fond);
+		--color-violet: var(--wp--preset--color--violet);
+		--color-violet-form: var(--wp--preset--color--violet-formulaire);
+		--color-text-dark: var(--wp--preset--color--texte-fonce);
+		--color-text-light: var(--wp--preset--color--texte-clair);
+		--color-placeholder: var(--wp--preset--color--champs);
+		--color-quote: var(--wp--preset--color--citation);
+		--color-footer-bg: var(--wp--preset--color--pied-de-page);
+		--color-white: var(--wp--preset--color--blanc);
+		--font-main: var(--wp--preset--font-family--baskervville);
 		--max-width: 1210px;
 		--header-height: 96px;
 		--line-decor-height: 2px;
