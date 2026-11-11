@@ -6,6 +6,9 @@
 	],
 	"settings": {
 		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
 			"palette": [
 				{ "slug": "fond", "name": "Fond vert-jaune", "color": "#999449" },
 				{ "slug": "violet", "name": "Violet", "color": "#3a2750" },
