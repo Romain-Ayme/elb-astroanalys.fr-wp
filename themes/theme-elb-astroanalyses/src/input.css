@@ -457,3 +457,25 @@ a.hover\:no-underline:hover,
 a.hover\:underline:hover {
 	text-decoration: underline;
 }
+
+/*
+ * Point de bascule du menu : le bloc Navigation (overlayMenu "mobile") passe
+ * en menu burger sous 600px ; le thème classique le faisait sous 768px (md).
+ * On rétablit le comportement burger entre 600px et 767px.
+ */
+@media (min-width: 600px) and (max-width: 767.98px) {
+	.wp-block-navigation .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+	.wp-block-navigation .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex;
+	}
+}
+
+/* Liste vide : le classique affichait le message pleine largeur, sans barre latérale. */
+.blog-layout:has(.blog-none) {
+	display: block;
+}
+.blog-layout:has(.blog-none) > .blog-sidebar {
+	display: none;
+}

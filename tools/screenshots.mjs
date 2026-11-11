@@ -33,6 +33,7 @@ const { chromium } = require('playwright');
 mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch();
 const written = [];
+let failures = 0;
 for (const [vpName, viewport] of Object.entries(VIEWPORTS)) {
   const context = await browser.newContext({ viewport });
   const page = await context.newPage();
@@ -43,8 +44,13 @@ for (const [vpName, viewport] of Object.entries(VIEWPORTS)) {
       console.log(`skip ${name}-${vpName} (404 ${def.path})`);
       continue;
     }
+    const expected = def.expect404 ? 404 : 200;
+    if (status !== expected) {
+      failures++;
+      console.error(`ERROR ${name}-${vpName}: HTTP ${status}, expected ${expected}`);
+    }
     const file = path.join(outDir, `${name}-${vpName}.png`);
-    await page.screenshot({ path: file, fullPage: true });
+    await page.screenshot({ path: file, fullPage: true, animations: 'disabled' });
     written.push(file);
     console.log(`${file} [${status}] ${statSync(file).size} bytes`);
   }
@@ -52,3 +58,4 @@ for (const [vpName, viewport] of Object.entries(VIEWPORTS)) {
 }
 await browser.close();
 console.log(`${written.length} screenshots written`);
+if (failures) process.exit(1);
