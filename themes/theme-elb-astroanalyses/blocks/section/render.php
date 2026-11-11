@@ -17,6 +17,8 @@ $title   = isset( $attributes['title'] ) ? trim( wp_strip_all_tags( (string) $at
 $variant = isset( $attributes['variant'] ) ? (string) $attributes['variant'] : 'dark';
 $lines   = isset( $attributes['lines'] ) ? (bool) $attributes['lines'] : true;
 $tagName = isset( $attributes['tagName'] ) ? (string) $attributes['tagName'] : 'h2';
+$anchor_raw = isset( $attributes['anchor'] ) ? trim( (string) $attributes['anchor'] ) : '';
+$anchor_id  = $anchor_raw !== '' ? sanitize_title( $anchor_raw ) : '';
 
 if ( ! in_array( $variant, array( 'light', 'dark' ), true ) ) {
 	$variant = 'dark';
@@ -42,12 +44,17 @@ $content_tx = $elb_sanitize_section_color( isset( $attributes['contentTextColor'
 
 $section_classes = 'elb-section elb-section--bleed scroll-mt-24';
 if ( function_exists( 'get_block_wrapper_attributes' ) ) {
-	$wrapper_attrs = get_block_wrapper_attributes(
-		array( 'class' => $section_classes ),
-		$block
-	);
+	$wrapper_args = array( 'class' => $section_classes );
+	if ( $anchor_id !== '' ) {
+		// Permet aux ancres du menu (#accueil, #contact, etc.) de fonctionner.
+		$wrapper_args['id'] = $anchor_id;
+	}
+	$wrapper_attrs = get_block_wrapper_attributes( $wrapper_args, $block );
 } else {
 	$wrapper_attrs = 'class="' . esc_attr( $section_classes . ' wp-block-elb-section' ) . '"';
+	if ( $anchor_id !== '' ) {
+		$wrapper_attrs .= ' id="' . esc_attr( $anchor_id ) . '"';
+	}
 }
 
 $title_row = '';
@@ -118,10 +125,10 @@ if ( $title !== '' && $title_bg !== '' ) {
 	$out .= '<div class="elb-section__title-band-inner mx-auto max-w-(--max-width) px-6 py-6 md:px-8 md:py-8">';
 	$out .= $title_row;
 	$out .= '</div></div>';
-	$out .= '<div class="elb-section__container mx-auto max-w-(--max-width) px-6 pt-6 pb-10 md:px-8 md:pt-8 md:pb-14">';
+	$out .= '<div class="elb-section__container mx-auto max-w-(--max-width) px-6 py-6 md:px-8 md:py-8">';
 	$out .= '<div class="' . esc_attr( $body_class ) . '"' . $body_style . '>' . $content . '</div></div>';
 } else {
-	$out .= '<div class="elb-section__container mx-auto max-w-(--max-width) px-6 py-10 md:px-8 md:py-14">';
+	$out .= '<div class="elb-section__container mx-auto max-w-(--max-width) px-6 py-6 md:px-8 md:py-8">';
 	$out .= $title_row;
 	$out .= '<div class="' . esc_attr( $body_class ) . '"' . $body_style . '>' . $content . '</div></div>';
 }

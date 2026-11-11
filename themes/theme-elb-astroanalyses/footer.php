@@ -9,16 +9,20 @@
 $theme       = wp_get_theme();
 $author_name = $theme->get( 'Author' );
 $author_url  = $theme->get( 'AuthorURI' );
+
+$is_front_page = is_front_page();
+$footer_style_attr = $is_front_page ? ' style="--color-footer-bg: var(--color-bg);"' : '';
+$footer_text_class = $is_front_page ? 'text-(--color-text-dark)' : 'text-[#9d984b]';
 ?>
-<footer id="colophon" class="mt-16 bg-(--color-footer-bg)" role="contentinfo">
-	<div class="mx-auto max-w-(--max-width) px-6 py-10 text-center text-sm text-[#9d984b] md:px-8 md:py-14">
+<footer id="colophon" class="mt-16 bg-(--color-footer-bg)" role="contentinfo"<?php echo $footer_style_attr; ?>>
+	<div class="mx-auto max-w-(--max-width) px-6 py-10 text-center text-sm <?php echo esc_attr( $footer_text_class ); ?> md:px-8 md:py-14">
 		<div class="flex items-center justify-center">
 			<?php if ( has_custom_logo() ) : ?>
 				<div class="max-w-36 md:max-w-40">
 					<?php the_custom_logo(); ?>
 				</div>
 			<?php else : ?>
-				<p class="text-xl font-normal tracking-wide uppercase text-[#9d984b]" style="font-family: var(--font-main);">
+				<p class="text-xl font-normal tracking-wide uppercase" style="font-family: var(--font-main);">
 					<?php echo esc_html( get_bloginfo( 'name' ) ); ?>
 				</p>
 			<?php endif; ?>
@@ -44,7 +48,7 @@ $author_url  = $theme->get( 'AuthorURI' );
 			<?php endif; ?>
 		</p>
 
-		<p class="mt-3 text-xs text-[#9d984b]">
+		<p class="mt-3 text-xs">
 			<?php esc_html_e( 'Fait par', 'elb-astro' ); ?>
 			<?php if ( $author_name && $author_url ) : ?>
 				<a href="<?php echo esc_url( $author_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $author_name ); ?></a>

@@ -125,8 +125,7 @@
 			)
 
 			const containerMain =
-				"elb-section__container mx-auto max-w-(--max-width) px-6 md:px-8 " +
-				(inTitleBand ? "pt-6 pb-10 md:pt-8 md:pb-14" : "py-10 md:py-14")
+				"elb-section__container mx-auto max-w-(--max-width) px-6 py-6 md:px-8 md:py-8"
 
 			return el(
 				"section",
