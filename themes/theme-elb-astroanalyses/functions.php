@@ -391,3 +391,13 @@ function elb_astro_fallback_menu( $args = array() ) {
 	</ul>
 	<?php
 }
+
+/**
+ * Shortcode [elb_year] : année courante (utilisé dans les parties de modèle).
+ *
+ * @return string
+ */
+function elb_astro_year_shortcode() {
+	return esc_html( wp_date( 'Y' ) );
+}
+add_shortcode( 'elb_year', 'elb_astro_year_shortcode' );
