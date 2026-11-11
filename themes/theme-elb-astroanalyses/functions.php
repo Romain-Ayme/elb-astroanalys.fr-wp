@@ -16,6 +16,7 @@ define( 'ELB_ASTRO_URI', get_template_directory_uri() );
 require_once ELB_ASTRO_DIR . '/inc/section-title.php';
 require_once ELB_ASTRO_DIR . '/inc/section-migration.php';
 require_once ELB_ASTRO_DIR . '/inc/cf7-default-form.php';
+require_once ELB_ASTRO_DIR . '/inc/navigation.php';
 
 /**
  * Contact Form 7 : sans autop, les retours à la ligne du modèle ne deviennent pas des &lt;br&gt;.

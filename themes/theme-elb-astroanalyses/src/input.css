@@ -462,6 +462,11 @@ a.hover\:underline:hover {
  * Point de bascule du menu : le bloc Navigation (overlayMenu "mobile") passe
  * en menu burger sous 600px ; le thème classique le faisait sous 768px (md).
  * On rétablit le comportement burger entre 600px et 767px.
+ * Vérifié avec WordPress 7.1.4. Reprend les règles du core
+ * wp-includes/blocks/navigation/style.css (@media min-width:600px) :
+ * .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open)
+ * (display:block) et .wp-block-navigation__responsive-container-open:not(.always-shown)
+ * (display:none), inversées dans cette plage. À revérifier après une mise à jour majeure.
  */
 @media (min-width: 600px) and (max-width: 767.98px) {
 	.wp-block-navigation .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
