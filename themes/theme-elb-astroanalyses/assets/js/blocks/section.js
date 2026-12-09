@@ -115,7 +115,7 @@
 			const innerBlocksProps = useInnerBlocksProps(
 				{
 					className:
-						"elb-section__body min-h-[4rem] border border-dashed border-(--color-violet)/30 rounded-sm p-4" +
+						"elb-section__body" +
 						(contentTextColor ? " elb-section__body--custom-text" : ""),
 					style: contentTextColor ? { color: contentTextColor } : undefined,
 				},

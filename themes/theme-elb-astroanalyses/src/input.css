@@ -516,3 +516,15 @@ body,
 /* Sections de la page d'accueil : pas d'écart entre elles */
 .wp-block-elb-section,
 .wp-block-elb-section + .wp-block-elb-section { margin-block: 0; }
+
+/* Fond violet continu : deux blocs violets voisins fusionnent sans couture */
+@media (min-width: 768px) {
+	#masthead,
+	#colophon,
+	.single-sidebar,
+	[style*="background-color:#3a2750"] { background-attachment: fixed; }
+}
+
+/* Éditeur : le corps de la section ressemble au site, contour léger seulement au survol */
+.editor-styles-wrapper .elb-section__body { border: 0; padding: 0; }
+.editor-styles-wrapper .elb-section:hover .elb-section__body { outline: 1px dashed rgba(176,144,63,.6); outline-offset: 4px; }
