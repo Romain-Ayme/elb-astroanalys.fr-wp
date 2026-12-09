@@ -85,7 +85,7 @@ add_action(
 		if ( is_admin() && $post_id && (int) get_option( 'page_on_front' ) === $post_id ) {
 			wp_register_style( 'elb-editor-front', false, array(), ELB_ASTRO_VERSION );
 			wp_enqueue_style( 'elb-editor-front' );
-			wp_add_inline_style( 'elb-editor-front', '.edit-post-visual-editor__post-title-wrapper{display:none}.editor-styles-wrapper .is-root-container.is-root-container{padding-top:4rem}' );
+			wp_add_inline_style( 'elb-editor-front', '.edit-post-visual-editor__post-title-wrapper{display:none}.editor-styles-wrapper .is-root-container.is-root-container{padding-top:4rem !important}' );
 		}
 	}
 );
