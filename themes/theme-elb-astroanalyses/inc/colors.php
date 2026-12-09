@@ -22,6 +22,8 @@ function elb_astro_color_settings() {
 		'gold-soft'  => array( '--elb-gold-soft', __( 'Or doux (menu, texte sur le violet)', 'elb-astro' ), '#c2a55a' ),
 		'gold-light' => array( '--elb-gold-light', __( 'Or clair (titres et liens sur le violet)', 'elb-astro' ), '#e8d08a' ),
 		'text'       => array( '--color-text-dark', __( 'Texte', 'elb-astro' ), '#320166' ),
+		'quote'      => array( '--elb-quote-base', __( 'Texte de citation (voile violet)', 'elb-astro' ), '#583777' ),
+		'stars'      => array( '--elb-stars-color', __( 'Étoiles du fond violet', 'elb-astro' ), '#f1e0a4' ),
 	);
 }
 
@@ -43,6 +45,7 @@ function elb_astro_colors_css() {
 	foreach ( elb_astro_color_settings() as $slug => $def ) {
 		$vars .= $def[0] . ':' . elb_astro_color( $slug ) . ';';
 	}
+	$vars .= '--elb-stars:url("' . elb_astro_stars_uri( elb_astro_color( 'stars' ) ) . '");--elb-quote:color-mix(in srgb,var(--elb-quote-base) 90%,transparent);';
 	$vars .= '--color-text-light:var(--color-bg);--color-placeholder:var(--elb-gold-soft);--color-footer-bg:var(--color-violet);--elb-ink:color-mix(in srgb,var(--color-violet) 70%,black);';
 	return ':root{' . $vars . '}';
 }
@@ -116,6 +119,9 @@ add_action(
 		);
 		$palette = array();
 		foreach ( elb_astro_color_settings() as $slug => $def ) {
+			if ( ! isset( $names[ $slug ] ) ) {
+				continue;
+			}
 			$palette[] = array(
 				'name'  => $names[ $slug ],
 				'slug'  => 'elb-' . $slug,
@@ -126,3 +132,14 @@ add_action(
 	},
 	30
 );
+
+/**
+ * Étoiles en SVG : la couleur est insérée dans l'image (un SVG ne peut pas lire une variable CSS).
+ *
+ * @param string $hex Couleur hexadécimale.
+ * @return string URI data: de l'image.
+ */
+function elb_astro_stars_uri( $hex ) {
+	$svg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cg fill='STARCOLOR'%3E%3Ccircle cx='22' cy='40' r='1.2' opacity='.8'/%3E%3Ccircle cx='96' cy='18' r='.7' opacity='.55'/%3E%3Ccircle cx='150' cy='72' r='1.6' opacity='.9'/%3E%3Ccircle cx='214' cy='30' r='.8' opacity='.6'/%3E%3Ccircle cx='286' cy='64' r='1.1' opacity='.75'/%3E%3Ccircle cx='334' cy='22' r='.7' opacity='.5'/%3E%3Ccircle cx='54' cy='128' r='.8' opacity='.55'/%3E%3Ccircle cx='120' cy='160' r='1.3' opacity='.8'/%3E%3Ccircle cx='188' cy='122' r='.7' opacity='.5'/%3E%3Ccircle cx='252' cy='150' r='1.7' opacity='.95'/%3E%3Ccircle cx='318' cy='118' r='.9' opacity='.6'/%3E%3Ccircle cx='14' cy='214' r='1' opacity='.7'/%3E%3Ccircle cx='82' cy='246' r='1.5' opacity='.85'/%3E%3Ccircle cx='140' cy='220' r='.7' opacity='.5'/%3E%3Ccircle cx='206' cy='262' r='1' opacity='.7'/%3E%3Ccircle cx='270' cy='226' r='.8' opacity='.55'/%3E%3Ccircle cx='340' cy='258' r='1.4' opacity='.85'/%3E%3Ccircle cx='46' cy='310' r='.7' opacity='.5'/%3E%3Ccircle cx='112' cy='336' r='1.1' opacity='.75'/%3E%3Ccircle cx='176' cy='302' r='.8' opacity='.55'/%3E%3Ccircle cx='238' cy='338' r='1.3' opacity='.8'/%3E%3Ccircle cx='306' cy='312' r='.7' opacity='.5'/%3E%3C/g%3E%3Cg stroke='STARCOLOR' stroke-width='.6' opacity='.7'%3E%3Cpath d='M150 64v16M142 72h16'/%3E%3Cpath d='M252 142v16M244 150h16'/%3E%3C/g%3E%3C/svg%3E";
+	return str_replace( 'STARCOLOR', '%23' . ltrim( $hex, '#' ), $svg );
+}

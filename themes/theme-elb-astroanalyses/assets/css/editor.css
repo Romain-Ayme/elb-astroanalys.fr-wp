@@ -65,3 +65,8 @@
 }
 .editor-styles-wrapper .edit-post-visual-editor__post-title-wrapper + .is-root-container,
 .editor-styles-wrapper .is-root-container { padding-top: 2.5rem; }
+
+/* Traits décoratifs des titres de section : même couleur que le titre (comme sur le site) */
+.editor-styles-wrapper .elb-section .section-title-sides-line {
+	background-color: color-mix(in oklab, currentColor 40%, transparent);
+}

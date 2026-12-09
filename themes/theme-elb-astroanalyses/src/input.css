@@ -580,3 +580,6 @@ body,
 .elb-section:has(+ .elb-section .elb-section__title-band[style*="--color-violet"]) .elb-section__container {
 	padding-bottom: 0;
 }
+
+/* Traits décoratifs des titres de section : même couleur que le titre */
+.elb-section .section-title-sides-line { background-color: color-mix(in oklab, currentColor 40%, transparent); }
