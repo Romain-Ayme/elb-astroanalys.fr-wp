@@ -402,3 +402,16 @@
 		@apply line-clamp-2 text-base font-semibold leading-snug tracking-tight text-(--color-text-dark);
 	}
 }
+
+/* Formulaire de contact : champs mordorés, texte violet */
+.wpcf7-form input:not([type="submit"]):not([type="checkbox"]),
+.wpcf7-form select,
+.wpcf7-form textarea {
+	background-color: #999449;
+	color: #3a2750;
+	border-color: rgba(58, 39, 80, 0.45);
+}
+.wpcf7-form input::placeholder,
+.wpcf7-form textarea::placeholder { color: rgba(58, 39, 80, 0.6); }
+.wpcf7-form .wpcf7-acceptance label { display: flex; gap: .6rem; align-items: flex-start; }
+.wpcf7-form .wpcf7-acceptance input { width: auto; margin-top: .3rem; }
