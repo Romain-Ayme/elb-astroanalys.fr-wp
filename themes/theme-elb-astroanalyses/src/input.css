@@ -583,3 +583,7 @@ body,
 
 /* Traits décoratifs des titres de section : même couleur que le titre */
 .elb-section .section-title-sides-line { background-color: color-mix(in oklab, currentColor 40%, transparent); }
+
+/* Marge basse intégrée à chaque section (même fond que la section) */
+.elb-section { padding-bottom: 4rem; }
+.elb-section .elb-section__container { padding-bottom: 0; }

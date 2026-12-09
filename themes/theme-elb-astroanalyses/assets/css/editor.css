@@ -70,3 +70,6 @@
 .editor-styles-wrapper .elb-section .section-title-sides-line {
 	background-color: color-mix(in oklab, currentColor 40%, transparent);
 }
+
+.editor-styles-wrapper .elb-section { padding-bottom: 4rem; }
+.editor-styles-wrapper .elb-section .elb-section__container { padding-bottom: 0; }
