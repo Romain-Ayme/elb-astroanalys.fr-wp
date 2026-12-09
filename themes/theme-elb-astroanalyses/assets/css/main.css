@@ -262,3 +262,4 @@ body,
 .wpcf7 .wpcf7-form .wpcf7-not-valid-tip{margin-top:.4rem;font-size:.85rem}
 .wpcf7 .wpcf7-form label br{display:none}
 .wpcf7 .wpcf7-form .wpcf7-form-control-wrap{display:block}
+.wpcf7 .wpcf7-form input:not([type=submit]):not([type=checkbox]),.wpcf7 .wpcf7-form select,.wpcf7 .wpcf7-form textarea,.wpcf7 .wpcf7-form .elb-hint,.wpcf7 .wpcf7-form input[type=submit],.wpcf7 .wpcf7-form .wpcf7-not-valid-tip{font-family:var(--font-main)}
