@@ -643,3 +643,6 @@ body,
 @media (max-width:767px){#masthead>div>a>span:last-child{overflow:hidden;text-overflow:ellipsis;font-size:.9rem}}
 #mobile-menu{max-height:calc(100vh - 6rem);overflow-y:auto}
 #mobile-menu a{display:block;padding:.5rem 0}
+
+/* Citation seule dans une colonne : carré 1/1 qui remplit la colonne */
+.wp-block-columns>.wp-block-column>.wp-block-quote:only-child{box-sizing:border-box;width:100%;aspect-ratio:1/1;margin:0;display:flex;flex-direction:column;justify-content:center;padding:2rem 2.5rem}
