@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ELB_ASTRO_VERSION', '1.2.0' );
+define( 'ELB_ASTRO_VERSION', '1.3.0' );
 define( 'ELB_ASTRO_DIR', get_template_directory() );
 define( 'ELB_ASTRO_URI', get_template_directory_uri() );
 
@@ -399,3 +399,71 @@ function elb_astro_fallback_menu( $args = array() ) {
 	</ul>
 	<?php
 }
+
+/**
+ * Blog : la recherche ne porte que sur les articles.
+ */
+add_action(
+	'pre_get_posts',
+	function ( $q ) {
+		if ( ! is_admin() && $q->is_main_query() && $q->is_search() ) {
+			$q->set( 'post_type', 'post' );
+		}
+	}
+);
+
+/**
+ * Sous-menu : les catégories d'articles sous l'entrée du menu qui pointe vers le blog.
+ */
+add_filter(
+	'wp_nav_menu_objects',
+	function ( $items, $args ) {
+		$blog_id = (int) get_option( 'page_for_posts' );
+		if ( ! $blog_id || empty( $args->theme_location ) || 'primary' !== $args->theme_location ) {
+			return $items;
+		}
+		$parent = 0;
+		foreach ( $items as $item ) {
+			if ( 'post_type' === $item->type && (int) $item->object_id === $blog_id ) {
+				$parent = (int) $item->ID;
+				break;
+			}
+		}
+		if ( ! $parent ) {
+			return $items;
+		}
+		$cats = get_categories( array( 'hide_empty' => true, 'exclude' => array( (int) get_option( 'default_category' ) ) ) );
+		$n    = 0;
+		foreach ( $cats as $cat ) {
+			$items[] = (object) array(
+				'ID'               => -1000 - $cat->term_id,
+				'db_id'            => -1000 - $cat->term_id,
+				'menu_item_parent' => $parent,
+				'title'            => $cat->name,
+				'url'              => get_category_link( $cat ),
+				'target'           => '',
+				'attr_title'       => '',
+				'description'      => '',
+				'classes'          => array( 'menu-item', 'menu-item-category' ),
+				'xfn'              => '',
+				'type'             => 'taxonomy',
+				'object'           => 'category',
+				'object_id'        => $cat->term_id,
+				'current'          => is_category( $cat->term_id ),
+				'current_item_ancestor' => false,
+				'current_item_parent'   => false,
+				'menu_order'       => 1000 + $n++,
+			);
+		}
+		if ( $n ) {
+			foreach ( $items as $item ) {
+				if ( (int) $item->ID === $parent ) {
+					$item->classes[] = 'menu-item-has-children';
+				}
+			}
+		}
+		return $items;
+	},
+	20,
+	2
+);

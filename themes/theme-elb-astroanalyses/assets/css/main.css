@@ -30,7 +30,7 @@ body,
 }
 
 /* Fonds violets : ciel étoilé */
-header,
+#masthead,
 .single-sidebar,
 [style*="background-color:#3a2750"] {
 	background-color: #3a2750;
@@ -45,7 +45,7 @@ header,
 	filter: sepia(0.8) saturate(1.7) hue-rotate(-8deg) contrast(1.05) brightness(1.06);
 }
 .custom-logo,
-header img {
+#masthead img {
 	filter: sepia(0.55) saturate(1.5) hue-rotate(-8deg) brightness(1.08);
 }
 
@@ -66,3 +66,34 @@ header img {
 .wpcf7-form input[type="time"] { color: #3a2750; }
 .wpcf7-not-valid-tip { color: #f1c27a; }
 .wpcf7-response-output { background-color: #3a2750; color: #e8d08a; border-color: #b0903f; }
+
+/* === Blog : recherche, commentaires, étiquettes, 404, sous-menu catégories === */
+.screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.elb-search { display: flex; gap: 0; }
+.elb-search input[type="search"] { flex: 1; min-width: 0; padding: .65rem .9rem; border: 1px solid rgba(58,39,80,.45); background: #b0903f; color: #3a2750; }
+.elb-search input[type="search"]::placeholder { color: rgba(58,39,80,.6); }
+.elb-search button { padding: .65rem 1.1rem; border: 1px solid #3a2750; background: #3a2750; color: #e8d08a; cursor: pointer; }
+.elb-search button:hover { background: #4a3270; }
+.blog-page-header { color: #3a2750; }
+.blog-page-header h1 span { font-style: italic; }
+.blog-none { border-color: rgba(58,39,80,.35); background: rgba(255,255,255,.12); color: #2a1a3f; }
+.elb-btn { display: inline-flex; padding: .6rem 1.4rem; border: 1px solid #3a2750; background: #3a2750; color: #e8d08a; text-decoration: none; }
+.elb-btn:hover { background: #4a3270; }
+.elb-tags { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.elb-tags a { padding: .2rem .7rem; border: 1px solid rgba(58,39,80,.5); font-size: .85rem; color: #3a2750; text-decoration: none; }
+.elb-tags a::before { content: "#"; }
+.elb-comments { margin: 3rem 0; color: #2a1a3f; }
+.elb-comments__title { font-size: 1.5rem; margin-bottom: 1rem; }
+.elb-comments__list, .elb-comments__list ol { list-style: none; padding-left: 0; }
+.elb-comments__list ol { margin-left: 1.5rem; }
+.elb-comments .comment-body { padding: 1rem; margin-bottom: 1rem; border: 1px solid rgba(58,39,80,.3); background: rgba(255,255,255,.1); }
+.elb-comments .avatar { float: left; margin-right: .8rem; border-radius: 50%; }
+.elb-comments .comment-form input[type="text"], .elb-comments .comment-form input[type="email"], .elb-comments .comment-form input[type="url"], .elb-comments .comment-form textarea { width: 100%; padding: .65rem .9rem; border: 1px solid rgba(58,39,80,.45); background: #b0903f; color: #3a2750; }
+.elb-comments .comment-form .submit { padding: .65rem 1.6rem; border: 1px solid #3a2750; background: #3a2750; color: #e8d08a; cursor: pointer; }
+/* Sous-menu catégories (bureau) */
+#primary-menu li { position: relative; }
+#primary-menu .sub-menu { display: none; position: absolute; top: 100%; left: 0; z-index: 60; min-width: 13rem; padding: .5rem 0; list-style: none; background: #3a2750; border-top: 2px solid #b0903f; box-shadow: 0 8px 18px rgba(0,0,0,.3); }
+#primary-menu li:hover > .sub-menu, #primary-menu li:focus-within > .sub-menu { display: block; }
+#primary-menu .sub-menu a { display: block; padding: .5rem 1.1rem; white-space: nowrap; }
+#primary-menu .sub-menu a:hover { background: rgba(255,255,255,.08); }
+#mobile-menu-list .sub-menu { list-style: none; padding-left: 1rem; font-size: .95em; }

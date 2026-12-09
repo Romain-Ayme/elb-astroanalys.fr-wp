@@ -15,6 +15,7 @@ get_header();
 		get_template_part( 'template-parts/content', 'single' );
 	endwhile;
 	?>
+	<div class="mx-auto max-w-(--max-width) px-6 md:px-8"><?php comments_template(); ?></div>
 	<?php
 	$icon_prev = '<svg class="size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
 	$icon_next = '<svg class="size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';

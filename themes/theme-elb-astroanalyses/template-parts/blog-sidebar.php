@@ -14,6 +14,7 @@ $recent_query = new WP_Query(
 );
 ?>
 <aside class="blog-sidebar single-sidebar" aria-label="<?php esc_attr_e( 'Blog : navigation', 'elb-astro' ); ?>">
+	<section class="single-sidebar-block"><?php get_search_form(); ?></section>
 	<?php if ( $recent_query->have_posts() ) : ?>
 		<section class="single-sidebar-block">
 			<h2 class="single-sidebar-title"><?php esc_html_e( 'Derniers articles', 'elb-astro' ); ?></h2>

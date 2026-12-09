@@ -40,10 +40,14 @@
 				)
 			);
 			?>
+		<?php if ( has_tag() ) : ?>
+			<p class="elb-tags"><?php the_tags( "", " ", "" ); ?></p>
+		<?php endif; ?>
 		</div>
 	</article>
 
 	<aside class="single-sidebar" aria-label="<?php esc_attr_e( 'À propos du blog', 'elb-astro' ); ?>">
+		<section class="single-sidebar-block"><?php get_search_form(); ?></section>
 		<?php
 		$recent_query = new WP_Query(
 			array(
