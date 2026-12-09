@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ELB_ASTRO_VERSION', '1.4.10' );
+define( 'ELB_ASTRO_VERSION', '1.5.0' );
 define( 'ELB_ASTRO_DIR', get_template_directory() );
 define( 'ELB_ASTRO_URI', get_template_directory_uri() );
 
@@ -18,6 +18,7 @@ require_once ELB_ASTRO_DIR . '/inc/section-title.php';
 require_once ELB_ASTRO_DIR . '/inc/cf7-default-form.php';
 require_once ELB_ASTRO_DIR . '/inc/github-updater.php';
 require_once ELB_ASTRO_DIR . '/inc/editor.php';
+require_once ELB_ASTRO_DIR . '/inc/colors.php';
 
 /**
  * Contact Form 7 : sans autop, les retours à la ligne du modèle ne deviennent pas des &lt;br&gt;.

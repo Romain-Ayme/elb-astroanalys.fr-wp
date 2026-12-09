@@ -11,11 +11,11 @@ $author_name = $theme->get( 'Author' );
 $author_url  = $theme->get( 'AuthorURI' );
 
 $is_front_page = is_front_page();
-$footer_style_attr = ' style="--color-footer-bg: #3a2750;"';
-$footer_text_class = 'text-[#c2a55a]';
+$footer_style_attr = ' style="--color-footer-bg: var(--color-violet);"';
+$footer_text_class = '';
 ?>
 <footer id="colophon" class="mt-16 bg-(--color-footer-bg)" role="contentinfo"<?php echo $footer_style_attr; ?>>
-	<div class="mx-auto max-w-(--max-width) px-6 py-10 text-center text-sm <?php echo esc_attr( $footer_text_class ); ?> md:px-8 md:py-14">
+	<div class="mx-auto max-w-(--max-width) px-6 py-10 text-center text-sm md:px-8 md:py-14" style="color:var(--elb-gold-soft)">
 		<div class="flex items-center justify-center">
 			<?php if ( has_custom_logo() ) : ?>
 				<div class="max-w-36 md:max-w-40">

@@ -13,26 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Couleurs du site dans tous les sélecteurs de couleur (en plus du champ libre).
- */
-add_action(
-	'after_setup_theme',
-	function () {
-		add_theme_support(
-			'editor-color-palette',
-			array(
-				array( 'name' => __( 'Violet', 'elb-astro' ),     'slug' => 'violet',    'color' => '#3a2750' ),
-				array( 'name' => __( 'Violet clair', 'elb-astro' ), 'slug' => 'violet-clair', 'color' => '#4a3270' ),
-				array( 'name' => __( 'Vieil or', 'elb-astro' ),   'slug' => 'vieil-or',  'color' => '#b0903f' ),
-				array( 'name' => __( 'Or clair', 'elb-astro' ),   'slug' => 'or-clair',  'color' => '#e8d08a' ),
-				array( 'name' => __( 'Texte sombre', 'elb-astro' ), 'slug' => 'texte-sombre', 'color' => '#2a1a3f' ),
-				array( 'name' => __( 'Blanc cassé', 'elb-astro' ), 'slug' => 'blanc-casse', 'color' => '#f5f0e1' ),
-			)
-		);
-	}
-);
-
-/**
  * Modèles : « + » > Modèles > Sections ELB. Titre et texte à remplacer, couleurs déjà réglées.
  */
 add_action(
@@ -43,8 +23,8 @@ add_action(
 		}
 		register_block_pattern_category( 'elb-sections', array( 'label' => __( 'Sections ELB', 'elb-astro' ) ) );
 
-		$violet = '<!-- wp:elb/section {"title":"Titre de la section","titleBgColor":"#3a2750","titleTextColor":"#b0903f","contentTextColor":"#e8d08a","style":{"color":{"background":"#3a2750"}}} --><!-- wp:paragraph --><p>Votre texte ici.</p><!-- /wp:paragraph --><!-- /wp:elb/section -->';
-		$or     = '<!-- wp:elb/section {"title":"Titre de la section","titleBgColor":"#3a2750","titleTextColor":"#b0903f","contentTextColor":"#3a2750"} --><!-- wp:paragraph --><p>Votre texte ici.</p><!-- /wp:paragraph --><!-- /wp:elb/section -->';
+		$violet = '<!-- wp:elb/section {"title":"Titre de la section","titleBgColor":"var(--color-violet)","titleTextColor":"var(--color-bg)","contentTextColor":"var(--elb-gold-light)","style":{"color":{"background":"var(--color-violet)"}}} --><!-- wp:paragraph --><p>Votre texte ici.</p><!-- /wp:paragraph --><!-- /wp:elb/section -->';
+		$or     = '<!-- wp:elb/section {"title":"Titre de la section","titleBgColor":"var(--color-violet)","titleTextColor":"var(--color-bg)","contentTextColor":"var(--color-violet)"} --><!-- wp:paragraph --><p>Votre texte ici.</p><!-- /wp:paragraph --><!-- /wp:elb/section -->';
 
 		register_block_pattern(
 			'elb/section-violette',

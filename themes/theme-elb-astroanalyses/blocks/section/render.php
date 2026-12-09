@@ -35,6 +35,9 @@ $elb_sanitize_section_color = static function ( $c ) {
 	if ( preg_match( '/^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$/', $c ) ) {
 		return strtolower( $c );
 	}
+	if ( preg_match( '/^var\(--[a-z0-9-]+\)$/', $c ) ) {
+		return $c;
+	}
 	return '';
 };
 
