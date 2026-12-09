@@ -6,12 +6,12 @@
 
 @layer theme {
 	:root {
-		--color-bg: #999449;
+		--color-bg: #b0903f;
 		--color-violet: #3a2750;
 		--color-violet-form: #3c1d60;
 		--color-text-dark: #320166;
-		--color-text-light: #999449;
-		--color-placeholder: #9d984b;
+		--color-text-light: #b0903f;
+		--color-placeholder: #c2a55a;
 		--color-quote: #282828;
 		--color-footer-bg: #3a2750;
 		--color-white: #fff;
@@ -313,10 +313,10 @@
 		@apply mx-0 max-w-3xl px-0;
 	}
 	.single-sidebar {
-		@apply flex flex-col gap-10 border-t border-[#9d984b]/25 bg-(--color-violet) px-5 py-8 text-(--color-placeholder) lg:border-t-0 lg:border-l lg:border-[#9d984b]/25 lg:pl-8 lg:pt-8;
+		@apply flex flex-col gap-10 border-t border-[#c2a55a]/25 bg-(--color-violet) px-5 py-8 text-(--color-placeholder) lg:border-t-0 lg:border-l lg:border-[#c2a55a]/25 lg:pl-8 lg:pt-8;
 	}
 	.single-sidebar-block + .single-sidebar-block {
-		@apply border-t border-[#9d984b]/20 pt-8 lg:pt-8;
+		@apply border-t border-[#c2a55a]/20 pt-8 lg:pt-8;
 	}
 	.single-sidebar-title {
 		@apply mb-4 text-xs font-normal uppercase tracking-wide text-(--color-placeholder);
@@ -338,7 +338,7 @@
 		@apply flex flex-col gap-2 text-sm;
 	}
 	.single-sidebar-cats li {
-		@apply list-none border-b border-[#9d984b]/20 pb-2 last:border-0 last:pb-0;
+		@apply list-none border-b border-[#c2a55a]/20 pb-2 last:border-0 last:pb-0;
 	}
 	.single-sidebar-cats a {
 		@apply text-(--color-placeholder) no-underline hover:underline hover:text-white;
@@ -370,7 +370,7 @@
 	.post-nav .nav-links:has(.nav-next:not(:has(a))) .nav-previous {
 		@apply sm:col-span-2 sm:max-w-md;
 	}
-	/* Fond olive + texte violet : évite text-light (#999449) = bg olive si le violet ne s’applique pas */
+	/* Fond olive + texte violet : évite text-light (#b0903f) = bg olive si le violet ne s’applique pas */
 	.post-nav .nav-previous a,
 	.post-nav .nav-next a {
 		@apply flex min-h-22 items-stretch border-2 border-(--color-violet)/35 bg-(--color-bg) px-4 py-4 text-(--color-text-dark) no-underline transition-[border-color,background-color,transform] duration-200 ease-out;
@@ -407,7 +407,7 @@
 .wpcf7-form input:not([type="submit"]):not([type="checkbox"]),
 .wpcf7-form select,
 .wpcf7-form textarea {
-	background-color: #999449;
+	background-color: #b0903f;
 	color: #3a2750;
 	border-color: rgba(58, 39, 80, 0.45);
 }
@@ -415,3 +415,57 @@
 .wpcf7-form textarea::placeholder { color: rgba(58, 39, 80, 0.6); }
 .wpcf7-form .wpcf7-acceptance label { display: flex; gap: .6rem; align-items: flex-start; }
 .wpcf7-form .wpcf7-acceptance input { width: auto; margin-top: .3rem; }
+
+/* === Vieil or & violet étoilé (demande d'Elisabeth) === */
+:root {
+	--elb-gold-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .24 0 0 0 0 .04 0 0 0 .30 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	--elb-stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cg fill='%23f1e0a4'%3E%3Ccircle cx='22' cy='40' r='1.2' opacity='.8'/%3E%3Ccircle cx='96' cy='18' r='.7' opacity='.55'/%3E%3Ccircle cx='150' cy='72' r='1.6' opacity='.9'/%3E%3Ccircle cx='214' cy='30' r='.8' opacity='.6'/%3E%3Ccircle cx='286' cy='64' r='1.1' opacity='.75'/%3E%3Ccircle cx='334' cy='22' r='.7' opacity='.5'/%3E%3Ccircle cx='54' cy='128' r='.8' opacity='.55'/%3E%3Ccircle cx='120' cy='160' r='1.3' opacity='.8'/%3E%3Ccircle cx='188' cy='122' r='.7' opacity='.5'/%3E%3Ccircle cx='252' cy='150' r='1.7' opacity='.95'/%3E%3Ccircle cx='318' cy='118' r='.9' opacity='.6'/%3E%3Ccircle cx='14' cy='214' r='1' opacity='.7'/%3E%3Ccircle cx='82' cy='246' r='1.5' opacity='.85'/%3E%3Ccircle cx='140' cy='220' r='.7' opacity='.5'/%3E%3Ccircle cx='206' cy='262' r='1' opacity='.7'/%3E%3Ccircle cx='270' cy='226' r='.8' opacity='.55'/%3E%3Ccircle cx='340' cy='258' r='1.4' opacity='.85'/%3E%3Ccircle cx='46' cy='310' r='.7' opacity='.5'/%3E%3Ccircle cx='112' cy='336' r='1.1' opacity='.75'/%3E%3Ccircle cx='176' cy='302' r='.8' opacity='.55'/%3E%3Ccircle cx='238' cy='338' r='1.3' opacity='.8'/%3E%3Ccircle cx='306' cy='312' r='.7' opacity='.5'/%3E%3C/g%3E%3Cg stroke='%23f1e0a4' stroke-width='.6' opacity='.7'%3E%3Cpath d='M150 64v16M142 72h16'/%3E%3Cpath d='M252 142v16M244 150h16'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Fonds or : matière vieil or (dégradé doux + grain) */
+body,
+[style*="background-color:#b0903f"] {
+	background-color: #b0903f;
+	background-image:
+		var(--elb-gold-noise),
+		linear-gradient(135deg, rgba(255, 232, 160, 0.20) 0%, rgba(0, 0, 0, 0) 45%, rgba(92, 58, 8, 0.22) 100%);
+	background-attachment: scroll;
+}
+
+/* Fonds violets : ciel étoilé */
+header,
+.single-sidebar,
+[style*="background-color:#3a2750"] {
+	background-color: #3a2750;
+	background-image:
+		var(--elb-stars),
+		radial-gradient(ellipse at 15% 0%, rgba(132, 92, 190, 0.28), rgba(58, 39, 80, 0) 60%),
+		radial-gradient(ellipse at 85% 100%, rgba(86, 50, 140, 0.30), rgba(58, 39, 80, 0) 55%);
+}
+
+/* Images : métal mordoré plutôt qu'argenté */
+.wp-block-image img {
+	filter: sepia(0.8) saturate(1.7) hue-rotate(-8deg) contrast(1.05) brightness(1.06);
+}
+.custom-logo,
+header img {
+	filter: sepia(0.55) saturate(1.5) hue-rotate(-8deg) brightness(1.08);
+}
+
+/* Formulaire : bouton, case à cocher, date/heure lisibles sur fond violet */
+.wpcf7-form input[type="submit"] {
+	background-color: #b0903f;
+	color: #2a1a3f;
+	border: 1px solid rgba(241, 224, 164, 0.55);
+	cursor: pointer;
+	padding-inline: 2.5rem;
+	justify-self: center;
+	width: auto;
+}
+.wpcf7-form input[type="submit"]:hover { background-color: #c9a855; }
+.wpcf7-form .wpcf7-acceptance input[type="checkbox"] { accent-color: #b0903f; }
+.wpcf7-form label { color: #c2a55a; }
+.wpcf7-form input[type="date"],
+.wpcf7-form input[type="time"] { color: #3a2750; }
+.wpcf7-not-valid-tip { color: #f1c27a; }
+.wpcf7-response-output { background-color: #3a2750; color: #e8d08a; border-color: #b0903f; }
