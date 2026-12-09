@@ -73,3 +73,31 @@
 
 .editor-styles-wrapper .elb-section { padding-bottom: 4rem; }
 .editor-styles-wrapper .elb-section .elb-section__container { padding-bottom: 0; }
+
+/* Articles du blog : titre et colonne de texte comme sur le site (titre sans majuscules ni trait, texte en 48rem) */
+.post-type-post .edit-post-visual-editor__post-title-wrapper::after { display: none; }
+.post-type-post .edit-post-visual-editor__post-title-wrapper .wp-block-post-title,
+.post-type-post .editor-post-title__input {
+	text-transform: none;
+	letter-spacing: -.025em;
+	font-size: 3rem;
+	line-height: 1.2;
+}
+.post-type-post .edit-post-visual-editor__post-title-wrapper { padding-top: 3rem; }
+.post-type-post .edit-post-visual-editor__post-title-wrapper,
+.post-type-post .is-root-container { max-width: 1210px; }
+.post-type-post .edit-post-visual-editor__post-title-wrapper > *,
+body.post-type-post .editor-visual-editor__post-title-wrapper > *,
+body.post-type-post .is-root-container.is-root-container > .is-root-container__child,
+body.post-type-post .is-root-container.is-root-container > *:not(.x):not(.y) { max-width: 48rem !important; margin-inline: 0 auto !important; margin-left: 0 !important; margin-right: auto !important; }
+.post-type-post .is-root-container { padding-top: 1.5rem; }
+.post-type-post .is-root-container ul { list-style: disc; padding-left: 1.5rem; }
+.post-type-post .is-root-container ol { list-style: decimal; padding-left: 1.5rem; }
+.post-type-post .is-root-container blockquote {
+	border-left: 2px solid var(--color-violet);
+	padding-left: 1rem;
+	margin-left: 0;
+	font-style: italic;
+	color: var(--color-text-dark);
+}
+.post-type-post .is-root-container h3 { font-weight: 400; }

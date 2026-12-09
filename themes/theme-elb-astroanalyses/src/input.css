@@ -633,3 +633,6 @@ body,
 	cursor: pointer;
 }
 .elb-search button:hover { background-color: var(--elb-gold-light); }
+
+/* Citations : texte violet comme le reste du contenu */
+.entry-content blockquote, .single-article-content blockquote { color: var(--color-text-dark); }
