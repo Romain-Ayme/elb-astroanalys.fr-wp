@@ -636,3 +636,10 @@ body,
 
 /* Citations : texte violet comme le reste du contenu */
 .entry-content blockquote, .single-article-content blockquote { color: var(--color-text-dark); }
+
+/* Menu mobile : burger vertical, titre qui ne déborde pas, menu scrollable */
+.menu-toggle{flex-direction:column;flex-shrink:0}
+#masthead>div>a{min-width:0}
+@media (max-width:767px){#masthead>div>a>span:last-child{overflow:hidden;text-overflow:ellipsis;font-size:.9rem}}
+#mobile-menu{max-height:calc(100vh - 6rem);overflow-y:auto}
+#mobile-menu a{display:block;padding:.5rem 0}

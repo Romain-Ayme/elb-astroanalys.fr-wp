@@ -23,7 +23,7 @@
 	if (mobileMenu) {
 		mobileMenu.addEventListener("click", function (e) {
 			var link = e.target.closest("a")
-			if (link && link.getAttribute("href").indexOf("#") !== -1) {
+			if (link) {
 				menuToggle.setAttribute("aria-expanded", "false")
 				mobileMenu.classList.add("hidden")
 				mobileMenu.setAttribute("aria-hidden", "true")
@@ -77,4 +77,18 @@
 	window.addEventListener("scroll", onScrollOrResize, { passive: true })
 	window.addEventListener("resize", onScrollOrResize)
 	onScrollOrResize()
+})()
+
+;(function () {
+	document.addEventListener("keydown", function (e) {
+		if (e.key !== "Escape") return
+		var t = document.querySelector(".menu-toggle")
+		var m = document.getElementById("mobile-menu")
+		if (t && m && !m.classList.contains("hidden")) {
+			m.classList.add("hidden")
+			m.setAttribute("aria-hidden", "true")
+			t.setAttribute("aria-expanded", "false")
+			t.focus()
+		}
+	})
 })()
