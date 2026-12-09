@@ -446,11 +446,11 @@ body,
 
 /* Images : métal mordoré plutôt qu'argenté */
 .wp-block-image img {
-	filter: sepia(0.8) saturate(1.7) hue-rotate(-8deg) contrast(1.05) brightness(1.06);
+	filter: sepia(var(--elb-img-tint, 0.8)) saturate(calc(1 + var(--elb-img-tint, 0.8) * 0.9)) hue-rotate(calc(var(--elb-img-tint, 0.8) * -10deg)) contrast(1.05) brightness(1.06);
 }
 .custom-logo,
 #masthead img {
-	filter: sepia(0.55) saturate(1.5) hue-rotate(-8deg) brightness(1.08);
+	filter: sepia(calc(var(--elb-img-tint, 0.8) * 0.7)) saturate(calc(1 + var(--elb-img-tint, 0.8) * 0.6)) hue-rotate(calc(var(--elb-img-tint, 0.8) * -10deg)) brightness(1.08);
 }
 
 /* Formulaire : bouton, case à cocher, date/heure lisibles sur fond violet */
@@ -512,7 +512,7 @@ body,
 	color: var(--elb-gold-soft);
 }
 #colophon a { color: var(--elb-gold-light); }
-#colophon .custom-logo { filter: sepia(0.55) saturate(1.5) hue-rotate(-8deg) brightness(1.08); }
+#colophon .custom-logo { filter: sepia(calc(var(--elb-img-tint, 0.8) * 0.7)) saturate(calc(1 + var(--elb-img-tint, 0.8) * 0.6)) hue-rotate(calc(var(--elb-img-tint, 0.8) * -10deg)) brightness(1.08); }
 
 /* Sections de la page d'accueil : pas d'écart entre elles */
 .wp-block-elb-section,

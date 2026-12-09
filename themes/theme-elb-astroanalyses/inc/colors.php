@@ -46,9 +46,17 @@ function elb_astro_colors_css() {
 	foreach ( elb_astro_color_settings() as $slug => $def ) {
 		$vars .= $def[0] . ':' . elb_astro_color( $slug ) . ';';
 	}
+	$vars .= '--elb-img-tint:' . ( elb_astro_sanitize_tint( get_theme_mod( 'elb_img_tint', 80 ) ) / 100 ) . ';';
 	$vars .= '--elb-stars:url("' . elb_astro_stars_uri( elb_astro_color( 'stars' ) ) . '");--elb-stars-gold:url("' . elb_astro_stars_uri( elb_astro_color( 'stars_gold' ), '1' ) . '");--elb-quote:color-mix(in srgb,var(--elb-quote-base) 90%,transparent);';
 	$vars .= '--color-text-light:var(--color-bg);--color-placeholder:var(--elb-gold-soft);--color-footer-bg:var(--color-violet);--elb-ink:color-mix(in srgb,var(--color-violet) 70%,black);';
 	return ':root{' . $vars . '}';
+}
+
+/**
+ * Teinte des images : entier de 0 à 100.
+ */
+function elb_astro_sanitize_tint( $value ) {
+	return max( 0, min( 100, (int) $value ) );
 }
 
 add_action(
@@ -82,6 +90,29 @@ add_action(
 				)
 			);
 		}
+
+		$wp_customize->add_setting(
+			'elb_img_tint',
+			array(
+				'default'           => 80,
+				'sanitize_callback' => 'elb_astro_sanitize_tint',
+				'transport'         => 'refresh',
+			)
+		);
+		$wp_customize->add_control(
+			'elb_img_tint',
+			array(
+				'type'        => 'range',
+				'section'     => 'elb_colors',
+				'label'       => __( 'Teinte dorée des images (%)', 'elb-astro' ),
+				'description' => __( '0 = images en couleurs d’origine, 100 = teinte dorée maximale.', 'elb-astro' ),
+				'input_attrs' => array(
+					'min'  => 0,
+					'max'  => 100,
+					'step' => 5,
+				),
+			)
+		);
 	}
 );
 
