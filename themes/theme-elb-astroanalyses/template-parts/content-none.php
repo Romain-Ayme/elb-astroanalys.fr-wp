@@ -2,7 +2,7 @@
 /**
  * No content template.
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 $blog_id  = (int) get_option( 'page_for_posts' );

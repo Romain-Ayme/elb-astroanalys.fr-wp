@@ -2,7 +2,7 @@
 /**
  * Sidebar for blog index and archives (recent posts + categories).
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 $recent_query = new WP_Query(

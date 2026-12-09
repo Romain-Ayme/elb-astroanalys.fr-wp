@@ -5,7 +5,7 @@
  * Tout le thème (site, éditeur, blocs) utilise ces variables CSS : changer une couleur ici
  * la change partout, y compris dans les sections déjà créées.
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

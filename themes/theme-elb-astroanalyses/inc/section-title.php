@@ -2,7 +2,7 @@
 /**
  * Helper titre de section — style du thème (usage dans les templates).
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

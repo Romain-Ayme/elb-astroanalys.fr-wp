@@ -2,7 +2,7 @@
 /**
  * Customizer — textes modifiables des sections de la page d'accueil.
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

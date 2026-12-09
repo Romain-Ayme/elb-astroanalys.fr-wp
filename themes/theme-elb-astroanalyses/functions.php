@@ -1,15 +1,15 @@
 <?php
 /**
- * ELB Astroanalyses theme functions and definitions.
+ * ELB Astroanalys theme functions and definitions.
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ELB_ASTRO_VERSION', '1.5.8' );
+define( 'ELB_ASTRO_VERSION', '1.5.9' );
 define( 'ELB_ASTRO_DIR', get_template_directory() );
 define( 'ELB_ASTRO_URI', get_template_directory_uri() );
 

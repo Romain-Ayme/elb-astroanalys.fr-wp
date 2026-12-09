@@ -2,7 +2,7 @@
 /**
  * Commentaires (affichés seulement si ouverts ou existants).
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 if ( post_password_required() || ( ! have_comments() && ! comments_open() ) ) {

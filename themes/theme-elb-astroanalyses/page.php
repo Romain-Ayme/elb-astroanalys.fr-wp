@@ -2,7 +2,7 @@
 /**
  * Default page template.
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 get_header();

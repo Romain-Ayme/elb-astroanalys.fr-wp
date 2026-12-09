@@ -2,7 +2,7 @@
 /**
  * Server-side rendering for dynamic block "elb/section-title".
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

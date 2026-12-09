@@ -2,7 +2,7 @@
 /**
  * Template for single post content (article + sidebar).
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 ?>
 <div class="single-post-layout mx-auto max-w-(--max-width) px-6 py-10 md:px-8 md:py-14">

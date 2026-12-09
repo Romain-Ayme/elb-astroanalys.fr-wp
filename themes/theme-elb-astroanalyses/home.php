@@ -2,7 +2,7 @@
 /**
  * Template for the blog posts index.
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 get_header();

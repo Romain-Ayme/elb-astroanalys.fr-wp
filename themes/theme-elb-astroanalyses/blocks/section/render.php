@@ -2,7 +2,7 @@
 /**
  * Section : fond pleine largeur + titre stylé + contenu (InnerBlocks).
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

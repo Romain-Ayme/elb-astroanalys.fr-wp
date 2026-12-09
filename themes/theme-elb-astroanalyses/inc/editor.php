@@ -5,7 +5,7 @@
  * Objectif : composer une page dans l'éditeur WordPress en cliquant, avec un aperçu
  * identique au site (couleurs, titres, fonds étoilés).
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

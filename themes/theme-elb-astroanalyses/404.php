@@ -2,7 +2,7 @@
 /**
  * Page introuvable.
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 get_header();

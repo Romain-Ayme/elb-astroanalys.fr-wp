@@ -1,5 +1,5 @@
 /**
- * ELB Astroanalyses theme scripts
+ * ELB Astroanalys theme scripts
  */
 
 ;(function () {

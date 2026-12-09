@@ -2,7 +2,7 @@
 /**
  * Template for archive (category, tag, date, author).
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 get_header();

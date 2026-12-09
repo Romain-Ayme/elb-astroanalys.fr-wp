@@ -2,7 +2,7 @@
 /**
  * Post excerpt/card for archive and blog listing.
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 $featured = (bool) get_query_var( 'elb_blog_card_featured', false );

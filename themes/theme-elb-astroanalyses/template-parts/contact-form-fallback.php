@@ -2,7 +2,7 @@
 /**
  * Fallback contact form when Contact Form 7 is not active.
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 ?>
 <form class="elb-contact-form fallback" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">

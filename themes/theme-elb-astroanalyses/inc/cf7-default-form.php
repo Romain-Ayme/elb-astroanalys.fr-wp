@@ -3,7 +3,7 @@
  * Crée automatiquement le formulaire Contact Form 7 du thème (une seule fois),
  * à partir de inc/cf7-contact-form-template.html.
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -172,7 +172,7 @@ function elb_astro_cf7_admin_notice_shortcode() {
 	?>
 	<div class="notice notice-info is-dismissible" data-elb-cf7-notice="1">
 		<p>
-			<strong><?php esc_html_e( 'ELB Astroanalyses', 'elb-astro' ); ?></strong> —
+			<strong><?php esc_html_e( 'ELB Astroanalys', 'elb-astro' ); ?></strong> —
 			<?php esc_html_e( 'Le formulaire de contact par défaut est prêt. Insérez ce shortcode dans la section Contact de votre page d’accueil :', 'elb-astro' ); ?>
 		</p>
 		<p><code style="user-select: all;"><?php echo esc_html( $shortcode ); ?></code></p>

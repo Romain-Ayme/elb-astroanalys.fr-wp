@@ -2,7 +2,7 @@
 /**
  * Formulaire de recherche.
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 $uid = wp_unique_id( 'search-' );
 ?>

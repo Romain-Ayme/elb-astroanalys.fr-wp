@@ -2,7 +2,7 @@
 /**
  * Default post/content template.
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>

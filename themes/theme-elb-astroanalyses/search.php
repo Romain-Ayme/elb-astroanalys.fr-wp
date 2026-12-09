@@ -2,7 +2,7 @@
 /**
  * Résultats de recherche (articles du blog).
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 get_header();

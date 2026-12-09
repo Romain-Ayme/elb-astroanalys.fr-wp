@@ -2,7 +2,7 @@
 /**
  * Template for single post (article).
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 get_header();

@@ -1,7 +1,7 @@
 {
 	"name": "theme-elb-astroanalyses",
 	"version": "1.0.0",
-	"description": "Thème ELB Astroanalyses",
+	"description": "Thème ELB Astroanalys",
 	"private": true,
 	"scripts": {
 		"wp-env": "wp-env",

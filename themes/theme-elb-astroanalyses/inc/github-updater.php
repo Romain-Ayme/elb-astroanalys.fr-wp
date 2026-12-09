@@ -5,7 +5,7 @@
  * Le dépôt publie, à chaque release, une archive « theme-elb-astroanalyses.zip ».
  * WordPress (6.1+) interroge ce fichier via l'en-tête « Update URI » de style.css.
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

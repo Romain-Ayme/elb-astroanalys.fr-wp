@@ -2,7 +2,7 @@
 /**
  * Header template.
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 ?>
 <!DOCTYPE html>

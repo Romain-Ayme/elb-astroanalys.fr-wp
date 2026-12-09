@@ -9,6 +9,6 @@
 	"testsEnvironment": false,
 	"config": {
 		"WP_DEBUG": true,
-		"WP_TITLE": "ELB Astroanalyses"
+		"WP_TITLE": "ELB Astroanalys"
 	}
 }

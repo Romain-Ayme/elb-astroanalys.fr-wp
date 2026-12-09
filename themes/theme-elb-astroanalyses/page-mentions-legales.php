@@ -3,7 +3,7 @@
  * Template Name: Mentions légales
  * Page template for legal notice.
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 get_header();

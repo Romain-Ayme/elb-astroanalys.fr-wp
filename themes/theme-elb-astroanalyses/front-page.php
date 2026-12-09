@@ -5,7 +5,7 @@
  * Pour le menu one-page : ajoutez un « Ancre HTML » sur chaque bloc section
  * (paramètres du bloc → Avancé → Ancre HTML), ex. : accueil, approche, contact.
  *
- * @package ELB_Astroanalyses
+ * @package ELB_Astroanalys
  */
 
 get_header();
