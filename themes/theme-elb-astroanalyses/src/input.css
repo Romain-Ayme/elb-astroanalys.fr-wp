@@ -512,3 +512,7 @@ body,
 }
 #colophon a { color: #e8d08a; }
 #colophon .custom-logo { filter: sepia(0.55) saturate(1.5) hue-rotate(-8deg) brightness(1.08); }
+
+/* Sections de la page d'accueil : pas d'écart entre elles */
+.wp-block-elb-section,
+.wp-block-elb-section + .wp-block-elb-section { margin-block: 0; }
