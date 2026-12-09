@@ -11,8 +11,8 @@ $author_name = $theme->get( 'Author' );
 $author_url  = $theme->get( 'AuthorURI' );
 
 $is_front_page = is_front_page();
-$footer_style_attr = $is_front_page ? ' style="--color-footer-bg: var(--color-bg);"' : '';
-$footer_text_class = $is_front_page ? 'text-(--color-text-dark)' : 'text-[#c2a55a]';
+$footer_style_attr = ' style="--color-footer-bg: #3a2750;"';
+$footer_text_class = 'text-[#c2a55a]';
 ?>
 <footer id="colophon" class="mt-16 bg-(--color-footer-bg)" role="contentinfo"<?php echo $footer_style_attr; ?>>
 	<div class="mx-auto max-w-(--max-width) px-6 py-10 text-center text-sm <?php echo esc_attr( $footer_text_class ); ?> md:px-8 md:py-14">

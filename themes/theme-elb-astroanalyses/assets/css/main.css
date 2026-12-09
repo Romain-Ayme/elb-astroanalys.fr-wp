@@ -97,3 +97,15 @@ body,
 #primary-menu .sub-menu a { display: block; padding: .5rem 1.1rem; white-space: nowrap; }
 #primary-menu .sub-menu a:hover { background: rgba(255,255,255,.08); }
 #mobile-menu-list .sub-menu { list-style: none; padding-left: 1rem; font-size: .95em; }
+
+/* Pied de page : violet étoilé comme l'en-tête */
+#colophon {
+	background-color: #3a2750;
+	background-image:
+		var(--elb-stars),
+		radial-gradient(ellipse at 15% 0%, rgba(132, 92, 190, 0.28), rgba(58, 39, 80, 0) 60%),
+		radial-gradient(ellipse at 85% 100%, rgba(86, 50, 140, 0.30), rgba(58, 39, 80, 0) 55%);
+	color: #c2a55a;
+}
+#colophon a { color: #e8d08a; }
+#colophon .custom-logo { filter: sepia(0.55) saturate(1.5) hue-rotate(-8deg) brightness(1.08); }
