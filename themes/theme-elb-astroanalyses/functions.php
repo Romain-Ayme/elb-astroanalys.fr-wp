@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ELB_ASTRO_VERSION', '1.5.13' );
+define( 'ELB_ASTRO_VERSION', '1.5.14' );
 define( 'ELB_ASTRO_DIR', get_template_directory() );
 define( 'ELB_ASTRO_URI', get_template_directory_uri() );
 
