@@ -104,3 +104,8 @@ body.post-type-post .is-root-container.is-root-container > *:not(.x):not(.y) { m
 
 /* Citation seule dans une colonne : carré 1/1 qui remplit la colonne */
 .wp-block-columns>.wp-block-column>.wp-block-quote:only-child{box-sizing:border-box;width:100%;aspect-ratio:1/1;margin:0;display:flex;flex-direction:column;justify-content:center;padding:2rem 2.5rem}
+
+/* Images : même teinte dorée que sur le site (réglable par image) */
+.editor-styles-wrapper .wp-block-image img {
+	filter: sepia(var(--elb-img-tint, 0.8)) saturate(calc(1 + var(--elb-img-tint, 0.8) * 0.9)) hue-rotate(calc(var(--elb-img-tint, 0.8) * -10deg)) contrast(1.05) brightness(1.06);
+}
