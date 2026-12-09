@@ -587,3 +587,49 @@ body,
 /* Marge basse intégrée à chaque section (même fond que la section) */
 .elb-section { padding-bottom: 4rem; }
 .elb-section .elb-section__container { padding-bottom: 0; }
+
+/* Colonne latérale du blog : lisibilité (fond uni sans étoiles derrière le texte, or clair, tailles plus grandes) */
+.single-sidebar {
+	background-image: none;
+	color: var(--elb-gold-light);
+	padding: 2rem 1.5rem;
+}
+.single-sidebar-title {
+	font-size: 0.95rem;
+	letter-spacing: 0.1em;
+	font-weight: 600;
+	color: var(--color-bg);
+}
+.single-sidebar-link,
+.single-sidebar-cats a { color: var(--elb-gold-light); font-size: 1.1rem; line-height: 1.4; }
+.single-sidebar-link:hover,
+.single-sidebar-cats a:hover { color: #fff; }
+.single-sidebar-meta { font-size: 0.875rem; color: var(--elb-gold-soft); opacity: 1; }
+.single-sidebar-cats { font-size: 1.05rem; }
+.single-sidebar-cats li { border-color: color-mix(in srgb, var(--elb-gold-soft) 35%, transparent); }
+.single-sidebar input[type="search"],
+.single-sidebar input[type="text"] { font-size: 1rem; }
+.single-sidebar input::placeholder { color: var(--color-violet); opacity: .75; }
+
+/* Recherche : champ clair, texte et placeholder bien contrastés */
+.elb-search { display: flex; gap: 0.5rem; align-items: stretch; }
+.elb-search input[type="search"] {
+	flex: 1; min-width: 0;
+	background-color: var(--elb-gold-light);
+	color: var(--color-violet);
+	border: 2px solid var(--color-bg);
+	font-size: 1.05rem;
+	padding: 0.6rem 0.8rem;
+}
+.elb-search input[type="search"]::placeholder { color: var(--color-violet); opacity: 0.8; }
+.elb-search input[type="search"]:focus { outline: 2px solid #fff; outline-offset: 2px; }
+.elb-search button {
+	background-color: var(--color-bg);
+	color: var(--elb-ink);
+	font-size: 1rem;
+	font-weight: 600;
+	padding: 0 1rem;
+	border: 0;
+	cursor: pointer;
+}
+.elb-search button:hover { background-color: var(--elb-gold-light); }
