@@ -37,3 +37,31 @@
 	box-sizing: border-box;
 }
 .editor-styles-wrapper .is-root-container > [data-type="elb/section"] + [data-type="elb/section"] { margin-top: 0; }
+
+/* Pages standard : titre comme sur le site (majuscules, trait dessous, même largeur) */
+.editor-styles-wrapper .edit-post-visual-editor__post-title-wrapper {
+	max-width: 1210px;
+	margin: 0 auto;
+	padding: 4rem 2rem 0;
+}
+.editor-styles-wrapper .edit-post-visual-editor__post-title-wrapper .wp-block-post-title,
+.editor-styles-wrapper .editor-post-title__input {
+	font-family: inherit;
+	font-weight: 400;
+	font-size: 3rem;
+	text-transform: uppercase;
+	letter-spacing: .025em;
+	color: #320166;
+	margin: 0;
+	padding: 0;
+	max-width: none;
+}
+.editor-styles-wrapper .edit-post-visual-editor__post-title-wrapper::after {
+	content: "";
+	display: block;
+	height: 2px;
+	margin-top: .75rem;
+	background: rgba(58, 39, 80, .4);
+}
+.editor-styles-wrapper .edit-post-visual-editor__post-title-wrapper + .is-root-container,
+.editor-styles-wrapper .is-root-container { padding-top: 2.5rem; }
