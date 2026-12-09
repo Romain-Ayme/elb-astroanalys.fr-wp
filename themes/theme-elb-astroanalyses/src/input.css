@@ -675,3 +675,4 @@ body,
 .elb-section .section-title-sides{min-width:0}
 .elb-section .section-title-sides-line{flex:1 1 0;min-width:.75rem}
 @media (max-width:767px){.elb-section .section-title{font-size:1.35rem}}
+.wpcf7 .wpcf7-form input[type=submit]{border-radius:0!important}
