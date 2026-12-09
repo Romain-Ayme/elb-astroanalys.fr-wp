@@ -99,6 +99,7 @@ function elb_astro_setup() {
 
 	// Alignements « large » et « pleine largeur » (Groupe, etc.).
 	add_theme_support( 'align-wide' );
+	add_theme_support( 'custom-line-height' );
 
 	// Make Gutenberg previews match the front-end styles.
 	add_theme_support( 'editor-styles' );

@@ -68,7 +68,7 @@ Plus tard, la rencontre avec Giuseppe Bezza et l'astrologie classique fût, selo
 
 Je garde en mémoire les longues séances autour de la recherche des qualités de l'âme ou de l'évaluation du Rex et Miles, rang accordé aux planètes dominantes, le Rex pour son pouvoir légitime et le Miles pour son rôle exécutif. De leur entente ou de leur rivalité pouvant conduire à la mutinerie, dépendait la dynamique du thème. Ces pratiques confortaient une approche des planètes en tant que personnages et l'intérêt de comprendre la stratégie à l'œuvre. C'est cette démarche qui est privilégiée dans les analyses proposées.",
 
-		'contact_email'   => 'contact@elb-astroanalyses.fr',
+		'contact_email'   => 'contact@elb-astroanalys.fr',
 		'contact_message' => 'Réponse sous 3 jours',
 	);
 }

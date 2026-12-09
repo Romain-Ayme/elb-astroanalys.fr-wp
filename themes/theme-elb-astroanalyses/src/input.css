@@ -38,6 +38,16 @@
 		@apply flex-1;
 	}
 
+	/* Page d'accueil : ajouter un "headroom" au-dessus du contenu */
+	#main.front-page-main {
+		margin-top: calc(var(--spacing) * 12);
+	}
+	@media (width >= 48rem) {
+		#main.front-page-main {
+			margin-top: calc(var(--spacing) * 16);
+		}
+	}
+
 	img {
 		@apply block max-w-full h-auto;
 	}
@@ -89,8 +99,17 @@
 	}
 
 	/* Typographie du contenu à l’intérieur d’une Section */
+	.elb-section__body {
+		text-align: justify;
+		hyphens: auto;
+	}
 	.elb-section__body > * + * {
 		@apply mt-6;
+	}
+	.elb-section__body h1,
+	.elb-section__body h2,
+	.elb-section__body h3 {
+		text-align: start;
 	}
 	.elb-section__body h1 {
 		@apply text-3xl md:text-4xl tracking-tight;
@@ -115,6 +134,7 @@
 	}
 	.elb-section__body blockquote {
 		@apply border-l-2 border-(--color-violet) pl-4 italic text-(--color-quote);
+		text-align: start;
 	}
 	.elb-section__body a {
 		@apply text-(--color-violet) decoration-(--color-violet);
