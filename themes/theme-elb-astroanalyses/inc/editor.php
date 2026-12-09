@@ -66,3 +66,26 @@ add_action(
 		);
 	}
 );
+
+/**
+ * Éditeur : feuille de style dédiée + page d'accueil sans titre de page, avec le même décalage que le site.
+ */
+add_action(
+	'after_setup_theme',
+	function () {
+		add_editor_style( 'assets/css/editor.css' );
+	},
+	20
+);
+
+add_action(
+	'enqueue_block_assets',
+	function () {
+		$post_id = isset( $_GET['post'] ) ? (int) $_GET['post'] : 0; // phpcs:ignore WordPress.Security.NonceVerification
+		if ( is_admin() && $post_id && (int) get_option( 'page_on_front' ) === $post_id ) {
+			wp_register_style( 'elb-editor-front', false, array(), ELB_ASTRO_VERSION );
+			wp_enqueue_style( 'elb-editor-front' );
+			wp_add_inline_style( 'elb-editor-front', '.edit-post-visual-editor__post-title-wrapper{display:none}.editor-styles-wrapper .is-root-container{padding-top:4rem}' );
+		}
+	}
+);

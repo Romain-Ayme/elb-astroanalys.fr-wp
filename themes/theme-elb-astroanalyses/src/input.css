@@ -528,3 +528,35 @@ body,
 /* Éditeur : le corps de la section ressemble au site, contour léger seulement au survol */
 .editor-styles-wrapper .elb-section__body { border: 0; padding: 0; }
 .editor-styles-wrapper .elb-section:hover .elb-section__body { outline: 1px dashed rgba(176,144,63,.6); outline-offset: 4px; }
+
+/* Éditeur : React écrit les couleurs en rgb(), les sélecteurs [style*="#3a2750"] ne les voient pas */
+[style*="background-color: rgb(58, 39, 80)"],
+[style*="background-color:rgb(58, 39, 80)"] {
+	background-color: #3a2750;
+	background-image:
+		var(--elb-stars),
+		radial-gradient(ellipse at 15% 0%, rgba(132, 92, 190, 0.28), rgba(58, 39, 80, 0) 60%),
+		radial-gradient(ellipse at 85% 100%, rgba(86, 50, 140, 0.30), rgba(58, 39, 80, 0) 55%);
+	background-attachment: fixed;
+}
+
+/* Sections voisines de même violet : fusionnées en un seul bloc (pas de double espace) */
+.elb-section[style*="background-color:#3a2750"] + .elb-section .elb-section__title-band[style*="background-color:#3a2750"] .elb-section__title-band-inner,
+.elb-section[style*="background-color: rgb(58, 39, 80)"] + .elb-section .elb-section__title-band[style*="background-color: rgb(58, 39, 80)"] .elb-section__title-band-inner,
+.elb-section[style*="background-color:#3a2750"] + .elb-section[style*="background-color:#3a2750"] .elb-section__container,
+.elb-section[style*="background-color: rgb(58, 39, 80)"] + .elb-section[style*="background-color: rgb(58, 39, 80)"] .elb-section__container {
+	padding-top: 0;
+}
+/* Bandeau titre violet juste après une section violette : même bloc, pas de séparation */
+.elb-section:has(+ .elb-section .elb-section__title-band[style*="3a2750"]) .elb-section__container,
+.elb-section:has(+ .elb-section .elb-section__title-band[style*="58, 39, 80"]) .elb-section__container {
+	padding-bottom: 0;
+}
+
+/* Les marges des enfants ne doivent pas sortir de la section (sinon un écart apparait entre sections) */
+.elb-section,
+.elb-section__container { display: flow-root; }
+
+
+/* Le bandeau garde ses marges internes (sinon elles sortent du bandeau et laissent une bande or) */
+.elb-section__title-band, .elb-section__title-band-inner { display: flow-root; }

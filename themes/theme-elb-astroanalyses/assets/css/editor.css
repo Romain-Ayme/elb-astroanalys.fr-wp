@@ -1,0 +1,39 @@
+/* Éditeur de blocs : mêmes polices, largeurs et sections que le site (voir main.css) */
+@import url("https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&display=swap");
+
+.editor-styles-wrapper {
+	font-family: "Baskervville", "Baskerville", "Times New Roman", serif;
+	color: #320166;
+}
+.editor-styles-wrapper .is-root-container {
+	max-width: 1210px;
+	margin-inline: auto;
+	padding-inline: 2rem;
+}
+.editor-styles-wrapper .is-root-container > .wp-block-elb-section {
+	width: 100vw;
+	max-width: 100vw;
+	margin-left: calc(50% - 50vw);
+	margin-right: calc(50% - 50vw);
+	box-sizing: border-box;
+}
+.editor-styles-wrapper .wp-block-elb-section .section-title-sides-line {
+	background-color: color-mix(in oklab, currentColor 40%, transparent);
+}
+.editor-styles-wrapper .is-root-container > * + * { margin-top: 1.5rem; }
+.editor-styles-wrapper .is-root-container > .wp-block-elb-section + .wp-block-elb-section { margin-top: 0; }
+.editor-styles-wrapper p { font-size: 1rem; line-height: 1.75rem; }
+.editor-styles-wrapper h1 { font-size: 2.25rem; letter-spacing: -.025em; }
+.editor-styles-wrapper h2 { font-size: 1.875rem; letter-spacing: -.025em; }
+.editor-styles-wrapper h3 { font-size: 1.5rem; }
+.editor-styles-wrapper a { color: #3a2750; }
+
+/* Dans l'éditeur, chaque bloc est enveloppé : le pleine largeur s'applique à l'enveloppe */
+.editor-styles-wrapper .is-root-container > [data-type="elb/section"] {
+	width: 100vw !important;
+	max-width: 100vw !important;
+	margin-left: calc(50% - 50vw) !important;
+	margin-right: calc(50% - 50vw) !important;
+	box-sizing: border-box;
+}
+.editor-styles-wrapper .is-root-container > [data-type="elb/section"] + [data-type="elb/section"] { margin-top: 0; }
