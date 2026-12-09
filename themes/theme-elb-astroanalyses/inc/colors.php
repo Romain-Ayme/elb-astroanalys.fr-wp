@@ -24,7 +24,7 @@ function elb_astro_color_settings() {
 		'text'       => array( '--color-text-dark', __( 'Texte', 'elb-astro' ), '#320166' ),
 		'quote'      => array( '--elb-quote-base', __( 'Texte de citation (voile violet)', 'elb-astro' ), '#583777' ),
 		'stars'      => array( '--elb-stars-color', __( 'Étoiles du fond violet', 'elb-astro' ), '#f1e0a4' ),
-		'stars_gold' => array( '--elb-stars-gold-color', __( 'Étoiles du fond or', 'elb-astro' ), '#583777' ),
+		'stars_gold' => array( '--elb-stars-gold-color', __( 'Étoiles du fond or', 'elb-astro' ), '#3a2750' ),
 	);
 }
 
@@ -46,7 +46,7 @@ function elb_astro_colors_css() {
 	foreach ( elb_astro_color_settings() as $slug => $def ) {
 		$vars .= $def[0] . ':' . elb_astro_color( $slug ) . ';';
 	}
-	$vars .= '--elb-stars:url("' . elb_astro_stars_uri( elb_astro_color( 'stars' ) ) . '");--elb-stars-gold:url("' . elb_astro_stars_uri( elb_astro_color( 'stars_gold' ), '.5' ) . '");--elb-quote:color-mix(in srgb,var(--elb-quote-base) 90%,transparent);';
+	$vars .= '--elb-stars:url("' . elb_astro_stars_uri( elb_astro_color( 'stars' ) ) . '");--elb-stars-gold:url("' . elb_astro_stars_uri( elb_astro_color( 'stars_gold' ), '1' ) . '");--elb-quote:color-mix(in srgb,var(--elb-quote-base) 90%,transparent);';
 	$vars .= '--color-text-light:var(--color-bg);--color-placeholder:var(--elb-gold-soft);--color-footer-bg:var(--color-violet);--elb-ink:color-mix(in srgb,var(--color-violet) 70%,black);';
 	return ':root{' . $vars . '}';
 }
