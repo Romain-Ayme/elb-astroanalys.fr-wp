@@ -291,5 +291,53 @@ function elb_astro_customize_register( $wp_customize ) {
 			'rows'        => 3,
 		)
 	);
+
+	// Commentaires : interrupteur global.
+	$wp_customize->add_section(
+		'elb_astro_comments',
+		array(
+			'title'    => __( 'Commentaires', 'elb-astro' ),
+			'priority' => 41,
+		)
+	);
+	$wp_customize->add_setting(
+		'elb_astro_comments_enabled',
+		array(
+			'default'           => true,
+			'sanitize_callback' => 'rest_sanitize_boolean',
+		)
+	);
+	$wp_customize->add_control(
+		'elb_astro_comments_enabled',
+		array(
+			'label'       => __( 'Activer les commentaires sur les articles', 'elb-astro' ),
+			'description' => __( 'Décoché : le formulaire et les commentaires existants sont masqués sur tout le site et plus aucun commentaire ne peut être envoyé.', 'elb-astro' ),
+			'section'     => 'elb_astro_comments',
+			'type'        => 'checkbox',
+		)
+	);
 }
 add_action( 'customize_register', 'elb_astro_customize_register' );
+
+/**
+ * Commentaires activés ? (réglage du personnalisateur, activé par défaut)
+ *
+ * @return bool
+ */
+function elb_astro_comments_enabled() {
+	return (bool) get_theme_mod( 'elb_astro_comments_enabled', true );
+}
+
+/**
+ * Si désactivés : fermeture des commentaires/pings, aucun commentaire affiché.
+ */
+function elb_astro_maybe_disable_comments() {
+	if ( elb_astro_comments_enabled() ) {
+		return;
+	}
+	add_filter( 'comments_open', '__return_false', 20 );
+	add_filter( 'pings_open', '__return_false', 20 );
+	add_filter( 'comments_array', '__return_empty_array', 20 );
+	add_filter( 'get_comments_number', '__return_zero', 20 );
+}
+add_action( 'wp_loaded', 'elb_astro_maybe_disable_comments', 20 );

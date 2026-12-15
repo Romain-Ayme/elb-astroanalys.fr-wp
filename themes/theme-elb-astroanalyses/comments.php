@@ -5,7 +5,7 @@
  * @package ELB_Astroanalys
  */
 
-if ( post_password_required() || ( ! have_comments() && ! comments_open() ) ) {
+if ( ! elb_astro_comments_enabled() || post_password_required() || ( ! have_comments() && ! comments_open() ) ) {
 	return;
 }
 ?>
