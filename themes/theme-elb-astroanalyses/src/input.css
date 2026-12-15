@@ -247,7 +247,7 @@
 	/* Nav: état scrollspy */
 	#primary-menu a.is-active,
 	#mobile-menu-list a.is-active {
-		@apply text-white;
+		color: #70bfb6;
 	}
 
 	/* Pagination WP */
