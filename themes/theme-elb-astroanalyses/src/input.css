@@ -676,3 +676,39 @@ body,
 .elb-section .section-title-sides-line{flex:1 1 0;min-width:.75rem}
 @media (max-width:767px){.elb-section .section-title{font-size:1.35rem}}
 .wpcf7 .wpcf7-form input[type=submit]{border-radius:0!important}
+
+/* Formulaire de contact : au choix fond or ou fond violet étoilé (selon la couleur de la section, réglée dans l'éditeur).
+   Défaut = fond or : texte et traits violets. Fond violet : texte et traits or clair. */
+.wpcf7 {
+	--elb-f-fg: var(--color-violet);
+	--elb-f-btn-bg: var(--color-violet);
+	--elb-f-btn-fg: var(--elb-gold-light);
+}
+.elb-section[style*="3a2750"] .wpcf7,
+.elb-section[style*="58, 39, 80"] .wpcf7,
+.elb-section[style*="--color-violet"] .wpcf7 {
+	--elb-f-fg: var(--elb-gold-light);
+	--elb-f-btn-bg: var(--elb-gold-light);
+	--elb-f-btn-fg: var(--color-violet);
+}
+.wpcf7 .wpcf7-form label,
+.wpcf7 .wpcf7-form .wpcf7-acceptance label { color: var(--elb-f-fg); }
+.wpcf7 .wpcf7-form input:not([type=submit]):not([type=checkbox]),
+.wpcf7 .wpcf7-form select,
+.wpcf7 .wpcf7-form textarea {
+	color: var(--elb-f-fg);
+	border-bottom-color: color-mix(in srgb, var(--elb-f-fg) 55%, transparent);
+	color-scheme: normal;
+}
+.elb-section[style*="3a2750"] .wpcf7 .wpcf7-form input,
+.elb-section[style*="58, 39, 80"] .wpcf7 .wpcf7-form input,
+.elb-section[style*="--color-violet"] .wpcf7 .wpcf7-form input,
+.elb-section[style*="3a2750"] .wpcf7 .wpcf7-form textarea,
+.elb-section[style*="58, 39, 80"] .wpcf7 .wpcf7-form textarea,
+.elb-section[style*="--color-violet"] .wpcf7 .wpcf7-form textarea { color-scheme: dark; }
+.wpcf7 .wpcf7-form input:focus,
+.wpcf7 .wpcf7-form select:focus,
+.wpcf7 .wpcf7-form textarea:focus { border-bottom-color: var(--elb-f-fg); }
+.wpcf7 .wpcf7-form ::placeholder { color: color-mix(in srgb, var(--elb-f-fg) 50%, transparent); }
+.wpcf7 .wpcf7-form .elb-hint { color: color-mix(in srgb, var(--elb-f-fg) 75%, transparent); }
+.wpcf7 .wpcf7-form input[type=submit] { background: var(--elb-f-btn-bg); color: var(--elb-f-btn-fg); }
