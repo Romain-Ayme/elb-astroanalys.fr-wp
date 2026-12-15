@@ -246,7 +246,13 @@
 
 	/* Nav: état scrollspy */
 	#primary-menu a.is-active,
-	#mobile-menu-list a.is-active {
+	#mobile-menu-list a.is-active,
+	body:not(.home) #primary-menu .current-menu-item > a,
+	body:not(.home) #primary-menu .current-menu-ancestor > a,
+	body:not(.home) #primary-menu .current-page-ancestor > a,
+	body:not(.home) #mobile-menu-list .current-menu-item > a,
+	body:not(.home) #mobile-menu-list .current-menu-ancestor > a,
+	body:not(.home) #mobile-menu-list .current-page-ancestor > a {
 		color: #70bfb6;
 	}
 
