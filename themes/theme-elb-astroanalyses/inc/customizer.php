@@ -250,5 +250,46 @@ function elb_astro_customize_register( $wp_customize ) {
 			'type'    => 'text',
 		)
 	);
+
+	// Section Pied de page
+	$wp_customize->add_section(
+		'elb_astro_footer',
+		array(
+			'title'       => __( 'Pied de page', 'elb-astro' ),
+			'description' => __( 'Texte affiché en bas du site. {year} = année en cours, {site} = titre du site. Le menu des liens (Mentions légales…) se règle dans Apparence → Menus (emplacement « Menu du pied de page »).', 'elb-astro' ),
+			'priority'    => 40,
+		)
+	);
+	$wp_customize->add_setting(
+		'elb_astro_footer_text',
+		array(
+			'default'           => '© {year} {site}. Tous droits réservés.',
+			'sanitize_callback' => 'wp_kses_post',
+		)
+	);
+	$wp_customize->add_control(
+		'elb_astro_footer_text',
+		array(
+			'label'   => __( 'Texte de copyright', 'elb-astro' ),
+			'section' => 'elb_astro_footer',
+			'type'    => 'text',
+		)
+	);
+	$wp_customize->add_setting(
+		'elb_astro_footer_credit',
+		array(
+			'default'           => 'Fait par <a href="https://romain-ay.me" target="_blank" rel="noopener noreferrer">Romain AYME</a>',
+			'sanitize_callback' => 'wp_kses_post',
+		)
+	);
+	$wp_customize->add_control(
+		'elb_astro_footer_credit',
+		array(
+			'label'       => __( 'Ligne de crédit (liens HTML autorisés, vide = masquée)', 'elb-astro' ),
+			'section'     => 'elb_astro_footer',
+			'type'        => 'textarea',
+			'rows'        => 3,
+		)
+	);
 }
 add_action( 'customize_register', 'elb_astro_customize_register' );
