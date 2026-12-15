@@ -1,0 +1,29 @@
+name: Release du thème
+
+# Pousser un tag (ex. v1.2.0) publie une release avec l'archive du thème,
+# que les sites WordPress récupèrent automatiquement (inc/github-updater.php).
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Archive du thème
+        run: |
+          cd themes
+          zip -r ../theme-elb-astroanalyses.zip theme-elb-astroanalyses -x '*/node_modules/*' '*/.git/*'
+      - name: Publier la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" theme-elb-astroanalyses.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" theme-elb-astroanalyses.zip --generate-notes --title "$GITHUB_REF_NAME"
+          fi

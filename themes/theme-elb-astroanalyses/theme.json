@@ -4,6 +4,11 @@
 	"customTemplates": [
 		{ "name": "page-mentions-legales", "title": "Mentions légales", "postTypes": [ "page" ] }
 	],
+	"templateParts": [
+		{ "name": "header", "title": "En-tête", "area": "header" },
+		{ "name": "footer", "title": "Pied de page", "area": "footer" },
+		{ "name": "footer-home", "title": "Pied de page (accueil)", "area": "footer" }
+	],
 	"settings": {
 		"color": {
 			"defaultPalette": false,

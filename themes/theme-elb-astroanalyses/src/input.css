@@ -43,6 +43,11 @@
 		@apply flex-1;
 	}
 
+	/* Pas d'espace entre le contenu et le pied de page (le gap de bloc WP s'applique aux enfants directs). */
+	.wp-site-blocks > footer {
+		margin-block-start: 0;
+	}
+
 	/* Page d'accueil : ajouter un "headroom" au-dessus du contenu */
 	#main.front-page-main {
 		margin-top: calc(var(--spacing) * 12);
